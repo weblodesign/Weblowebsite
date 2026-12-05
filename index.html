@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta.title">weblo | Digitalna agencija za web dizajn i razvoj</title>
+    <meta name="description" data-i18n-attr="content:meta.description" content="weblo je digitalna agencija specijalizovana za izradu modernih, brzih i efikasnih sajtova. Podižemo digitalnu prisutnost vašeg brenda.">
+    <meta name="theme-color" content="#0B0B17">
+    <meta property="og:title" data-i18n-attr="content:meta.ogTitle" content="weblo | Digitalna agencija za web dizajn i razvoj">
+    <meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Kreiramo digitalna iskustva koja donose rezultate. Web dizajn, razvoj i podrška.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body id="vrh">
+    <header>
+        <nav class="nav-bar" data-i18n-attr="aria-label:nav.aria" aria-label="Glavna navigacija">
+            <a href="#vrh" class="logo-link" data-i18n-attr="aria-label:nav.logoAria" aria-label="weblo, na vrh"><img src="weblo-logo.svg" alt="weblo"></a>
+            <a href="#radovi" data-i18n="nav.work">Radovi</a>
+            <a href="#usluge" data-i18n="nav.services">Usluge</a>
+            <a href="#proces" data-i18n="nav.process">Proces</a>
+            <a href="#o-nama" data-i18n="nav.about">O nama</a>
+            <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
+                <button type="button" class="lang-btn" data-lang="sr" aria-pressed="true">SR</button>
+                <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <a href="#kontakt" class="nav-cta" data-i18n="nav.cta">Zakažite konsultacije</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="prvo">
+            <div class="prvo-tekst">
+                <h1 data-i18n="hero.title">Digitalna rešenja koja pokreću vaš biznis.</h1>
+                <p class="uvod" data-i18n="hero.intro">weblo je agencija koja spaja vrhunski dizajn i funkcionalan kod. Kreiramo visokokvalitetne sajtove za ambiciozne kompanije, ugostitelje i zanatlije, sa jasnim ciljem: povećanje konverzija i vidljivosti. Bez šablona – samo krojeno po meri vašeg brenda.</p>
+                <div class="dugmad1">
+                    <a class="dugme" href="#radovi" data-i18n="hero.primaryCta">Istražite naše radove</a>
+                    <a class="dugme dugme-sporedno" href="#kontakt" data-i18n="hero.secondaryCta">Zakažite konsultacije</a>
+                </div>
+                <ul class="dostignuca">
+                    <li data-i18n="hero.perk1">Responzivan dizajn (Mobile-First)</li>
+                    <li data-i18n="hero.perk2">Maksimalne performanse</li>
+                    <li data-i18n="hero.perk3">Odgovor u roku od 24h</li>
+                </ul>
+            </div>
+            <div class="okvir prvo-slika" aria-hidden="true">
+                <div class="okvir-telo skelet">
+                    <i class="s s-naslov"></i><i class="s s-linija"></i><i class="s s-linija kratko"></i><i class="s s-dugme"></i>
+                    <div class="s-red"><i></i><i></i><i></i></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="radovi" class="odeljak">
+            <h2 data-i18n="work.title">Radovi</h2>
+            <p class="podnaslov" data-i18n="work.subtitle">Svaki projekat je jedinstvena priča.</p>
+            <div class="kontejner-radovi">
+                <article class="sajt1">
+                    <div class="okvir">
+                        <div class="okvir-telo slika-mesto" data-i18n="work.placeholder">Slika sajta</div>
+                    </div>
+                    <h3 class="naziv" data-i18n="work.p1.title">Caffe-bar Happiness</h3>
+                    <p class="opis" data-i18n="work.p1.desc">Sajt kafića sa menijem po kategorijama, recenzijama gostiju i prilagođen telefonima.</p>
+                    <a href="#" data-i18n="work.p1.link">Pogledajte projekat</a>
+                </article>
+                <article class="sajt1">
+                    <div class="okvir"><div class="okvir-telo slika-mesto" data-i18n="work.placeholder">Slika sajta</div></div>
+                    <span class="oznaka" data-i18n="work.badge">Koncept</span>
+                    <h3 class="naziv" data-i18n="work.p2.title">Frizerski salon</h3>
+                    <p class="opis" data-i18n="work.p2.desc">Primer prezentacije salona sa uslugama, cenama i jasnim kontaktom za zakazivanje.</p>
+                </article>
+                <article class="sajt1">
+                    <div class="okvir"><div class="okvir-telo slika-mesto" data-i18n="work.placeholder">Slika sajta</div></div>
+                    <span class="oznaka" data-i18n="work.badge">Koncept</span>
+                    <h3 class="naziv" data-i18n="work.p3.title">Advokatska kancelarija</h3>
+                    <p class="opis" data-i18n="work.p3.desc">Primer pregledne i ozbiljne prezentacije sa oblastima prava i zakazivanjem konsultacija.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="usluge" class="odeljak">
+            <h2 data-i18n="services.title">Usluge</h2>
+            <p class="podnaslov" data-i18n="services.subtitle">Šta nudimo</p>
+            <div class="usluge">
+                <article class="usluga">
+                    <span class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                    <h3 data-i18n="services.s1.title">Izrada sajta od nule</h3>
+                    <p data-i18n="services.s1.desc">Sajt po meri vašeg biznisa: dizajn, tekstovi i izrada. Pregledan, brz i prilagođen telefonima.</p>
+                </article>
+                <article class="usluga">
+                    <span class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M3 21v-5h5M21 3v5h-5"/></svg></span>
+                    <h3 data-i18n="services.s2.title">Redizajn postojećeg sajta</h3>
+                    <p data-i18n="services.s2.desc">Ako je vaš sajt spor, zastareo ili ne donosi upite, osvežićemo ga i ubrzati.</p>
+                </article>
+                <article class="usluga">
+                    <span class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 9.6 18.4 6 20 4l-2-2-2 1.6a4 4 0 0 0-1.3 2.7zM14 10 3 21"/></svg></span>
+                    <h3 data-i18n="services.s3.title">Održavanje i podrška</h3>
+                    <p data-i18n="services.s3.desc">Izmene cena, menija i slika, i pomoć kad nešto zakaže, bez dugog čekanja.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="proces" class="odeljak">
+            <h2 data-i18n="process.title">Kako radimo</h2>
+            <p class="podnaslov" data-i18n="process.subtitle">Od ideje do gotovog sajta</p>
+            <ol class="koraci">
+                <li class="korak"><span class="krug">1</span><h3 data-i18n="process.step1.title">Razgovor</h3><p data-i18n="process.step1.desc">Dogovaramo šta vam treba, bez obaveze.</p></li>
+                <li class="korak"><span class="krug">2</span><h3 data-i18n="process.step2.title">Dizajn</h3><p data-i18n="process.step2.desc">Dobijate skicu izgleda i tekstova pre izrade.</p></li>
+                <li class="korak"><span class="krug">3</span><h3 data-i18n="process.step3.title">Izrada</h3><p data-i18n="process.step3.desc">Pravimo sajt i šaljemo vam ga na pregled i izmene.</p></li>
+                <li class="korak"><span class="krug">4</span><h3 data-i18n="process.step4.title">Objava</h3><p data-i18n="process.step4.desc">Sajt ide uživo, a mi ostajemo tu za pitanja.</p></li>
+            </ol>
+        </section>
+
+        <section id="o-nama" class="odeljak o-meni">
+            <div class="avatar" aria-hidden="true"><img src="favicon.svg" alt="weblo"></div>
+            <div class="o-meni-tekst">
+                <h2 data-i18n="about.title">O nama</h2>
+                <p class="podnaslov" data-i18n="about.subtitle">weblo je digitalna agencija posvećena kreiranju izuzetnih web iskustava.</p>
+                <p data-i18n="about.p1">Specijalizovani smo za partnere kojima je potrebna pouzdana digitalna platforma koja ih izdvaja od konkurencije. Naš fokus je na malim i srednjim preduzećima, lokalima i zanatlijama koje žele da unaprede svoje poslovanje.</p>
+                <p data-i18n="about.p2">Naš pristup počiva na jednostavnosti, brzini i preciznosti. Kreiramo sajtove koji su tehnički besprekorni, vizuelno privlačni i laki za upravljanje, uz kontinuiranu podršku kada vam je potrebna.</p>
+            </div>
+        </section>
+
+        <section class="kontakt" id="kontakt">
+            <h2 data-i18n="contact.title">Spremni da unapredite svoje digitalno prisustvo?</h2>
+            <p data-i18n="contact.subtitle">Opišite nam vaš projekat. Naš tim će vam se javiti u roku od 24h sa predlogom rešenja. Početne konsultacije su besplatne.</p>
+            <form class="forma" id="forma">
+                <label for="ime" data-i18n="contact.nameLabel">Ime</label>
+                <input type="text" id="ime" name="ime" autocomplete="name" required>
+                <label for="kontakt-podaci" data-i18n="contact.contactLabel">Mejl ili telefon</label>
+                <input type="text" id="kontakt-podaci" name="kontakt" required>
+                <label for="poruka" data-i18n="contact.messageLabel">Opišite nam šta vam treba</label>
+                <textarea id="poruka" name="poruka" rows="4" required></textarea>
+                <button class="dugme kontakt-dugme" type="submit" data-i18n="contact.submit">Pošaljite upit</button>
+            </form>
+            <a class="kontakt-mejl" href="mailto:jakov.milovanovic23@gmail.com">jakov.milovanovic23@gmail.com</a>
+            <div class="kontakt-linkovi">
+                <a href="tel:+381606777274">060 677 7274</a>
+                <a href="https://www.instagram.com/weblo" target="_blank" rel="noopener">Instagram</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-sadrzaj">
+            <div class="footer-levo"><img src="weblo-logo.svg" alt="weblo"><p data-i18n="footer.rights">© 2026 weblo. Sva prava zadržana.</p></div>
+            <nav class="footer-linkovi" data-i18n-attr="aria-label:footer.aria" aria-label="Footer navigacija">
+                <a href="#radovi" data-i18n="nav.work">Radovi</a><a href="#usluge" data-i18n="nav.services">Usluge</a><a href="#proces" data-i18n="nav.process">Proces</a><a href="#kontakt" data-i18n="footer.contact">Kontakt</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        const prevodi = {
+            sr: {
+                htmlLang: 'sr-Latn',
+                mailSubject: 'Upit sa sajta: ',
+                meta: {
+                    title: 'weblo | Digitalna agencija za web dizajn i razvoj',
+                    description: 'weblo je digitalna agencija specijalizovana za izradu modernih, brzih i efikasnih sajtova. Podižemo digitalnu prisutnost vašeg brenda.',
+                    ogTitle: 'weblo | Digitalna agencija za web dizajn i razvoj',
+                    ogDescription: 'Kreiramo digitalna iskustva koja donose rezultate. Web dizajn, razvoj i podrška.'
+                },
+                nav: {
+                    aria: 'Glavna navigacija',
+                    logoAria: 'weblo, na vrh',
+                    work: 'Radovi',
+                    services: 'Usluge',
+                    process: 'Proces',
+                    about: 'O nama',
+                    cta: 'Zakažite konsultacije'
+                },
+                lang: {
+                    aria: 'Izbor jezika'
+                },
+                hero: {
+                    title: 'Digitalna rešenja koja pokreću vaš biznis.',
+                    intro: 'weblo je agencija koja spaja vrhunski dizajn i funkcionalan kod. Kreiramo visokokvalitetne sajtove za ambiciozne kompanije, ugostitelje i zanatlije, sa jasnim ciljem: povećanje konverzija i vidljivosti. Bez šablona – samo krojeno po meri vašeg brenda.',
+                    primaryCta: 'Istražite naše radove',
+                    secondaryCta: 'Zakažite konsultacije',
+                    perk1: 'Responzivan dizajn (Mobile-First)',
+                    perk2: 'Maksimalne performanse',
+                    perk3: 'Odgovor u roku od 24h'
+                },
+                work: {
+                    title: 'Radovi',
+                    subtitle: 'Svaki projekat je jedinstvena priča.',
+                    placeholder: 'Slika sajta',
+                    badge: 'Koncept',
+                    p1: {
+                        title: 'Caffe-bar Happiness',
+                        desc: 'Sajt kafića sa menijem po kategorijama, recenzijama gostiju i prilagođen telefonima.',
+                        link: 'Pogledajte projekat'
+                    },
+                    p2: {
+                        title: 'Frizerski salon',
+                        desc: 'Primer prezentacije salona sa uslugama, cenama i jasnim kontaktom za zakazivanje.'
+                    },
+                    p3: {
+                        title: 'Advokatska kancelarija',
+                        desc: 'Primer pregledne i ozbiljne prezentacije sa oblastima prava i zakazivanjem konsultacija.'
+                    }
+                },
+                services: {
+                    title: 'Usluge',
+                    subtitle: 'Šta nudimo',
+                    s1: {
+                        title: 'Izrada sajta od nule',
+                        desc: 'Sajt po meri vašeg biznisa: dizajn, tekstovi i izrada. Pregledan, brz i prilagođen telefonima.'
+                    },
+                    s2: {
+                        title: 'Redizajn postojećeg sajta',
+                        desc: 'Ako je vaš sajt spor, zastareo ili ne donosi upite, osvežićemo ga i ubrzati.'
+                    },
+                    s3: {
+                        title: 'Održavanje i podrška',
+                        desc: 'Izmene cena, menija i slika, i pomoć kad nešto zakaže, bez dugog čekanja.'
+                    }
+                },
+                process: {
+                    title: 'Kako radimo',
+                    subtitle: 'Od ideje do gotovog sajta',
+                    step1: { title: 'Razgovor', desc: 'Dogovaramo šta vam treba, bez obaveze.' },
+                    step2: { title: 'Dizajn', desc: 'Dobijate skicu izgleda i tekstova pre izrade.' },
+                    step3: { title: 'Izrada', desc: 'Pravimo sajt i šaljemo vam ga na pregled i izmene.' },
+                    step4: { title: 'Objava', desc: 'Sajt ide uživo, a mi ostajemo tu za pitanja.' }
+                },
+                about: {
+                    title: 'O nama',
+                    subtitle: 'weblo je digitalna agencija posvećena kreiranju izuzetnih web iskustava.',
+                    p1: 'Specijalizovani smo za partnere kojima je potrebna pouzdana digitalna platforma koja ih izdvaja od konkurencije. Naš fokus je na malim i srednjim preduzećima, lokalima i zanatlijama koje žele da unaprede svoje poslovanje.',
+                    p2: 'Naš pristup počiva na jednostavnosti, brzini i preciznosti. Kreiramo sajtove koji su tehnički besprekorni, vizuelno privlačni i laki za upravljanje, uz kontinuiranu podršku kada vam je potrebna.'
+                },
+                contact: {
+                    title: 'Spremni da unapredite svoje digitalno prisustvo?',
+                    subtitle: 'Opišite nam vaš projekat. Naš tim će vam se javiti u roku od 24h sa predlogom rešenja. Početne konsultacije su besplatne.',
+                    nameLabel: 'Ime',
+                    contactLabel: 'Mejl ili telefon',
+                    messageLabel: 'Opišite nam šta vam treba',
+                    submit: 'Pošaljite upit'
+                },
+                footer: {
+                    aria: 'Footer navigacija',
+                    rights: '© 2026 weblo. Sva prava zadržana.',
+                    contact: 'Kontakt'
+                }
+            },
+            de: {
+                htmlLang: 'de',
+                mailSubject: 'Anfrage über die Website: ',
+                meta: {
+                    title: 'weblo | Digitalagentur für Webdesign und Entwicklung',
+                    description: 'weblo ist eine Digitalagentur, spezialisiert auf die Erstellung moderner, schneller und effektiver Websites. Wir stärken die digitale Präsenz Ihrer Marke.',
+                    ogTitle: 'weblo | Digitalagentur für Webdesign und Entwicklung',
+                    ogDescription: 'Wir schaffen digitale Erlebnisse, die Ergebnisse liefern. Webdesign, Entwicklung und Support.'
+                },
+                nav: {
+                    aria: 'Hauptnavigation',
+                    logoAria: 'weblo, nach oben',
+                    work: 'Projekte',
+                    services: 'Leistungen',
+                    process: 'Ablauf',
+                    about: 'Über uns',
+                    cta: 'Beratung buchen'
+                },
+                lang: {
+                    aria: 'Sprachauswahl'
+                },
+                hero: {
+                    title: 'Digitale Lösungen, die Ihr Business voranbringen.',
+                    intro: 'weblo ist eine Agentur, die erstklassiges Design mit funktionalem Code verbindet. Wir erstellen hochwertige Websites für ambitionierte Unternehmen, Gastronomen und Handwerksbetriebe mit einem klaren Ziel: mehr Anfragen und Sichtbarkeit. Keine Vorlagen – maßgeschneidert für Ihre Marke.',
+                    primaryCta: 'Projekte entdecken',
+                    secondaryCta: 'Beratung buchen',
+                    perk1: 'Responsives Design (Mobile-First)',
+                    perk2: 'Maximale Performance',
+                    perk3: 'Antwort innerhalb von 24 Std.'
+                },
+                work: {
+                    title: 'Projekte',
+                    subtitle: 'Jedes Projekt ist eine einzigartige Geschichte.',
+                    placeholder: 'Website-Vorschau',
+                    badge: 'Konzept',
+                    p1: {
+                        title: 'Caffe-bar Happiness',
+                        desc: 'Café-Website mit kategorisierter Speisekarte, Gästebewertungen und optimaler Darstellung auf Smartphones.',
+                        link: 'Projekt ansehen'
+                    },
+                    p2: {
+                        title: 'Friseursalon',
+                        desc: 'Beispiel einer Salon-Präsentation mit Leistungen, Preisen und klarem Kontakt zur Terminvereinbarung.'
+                    },
+                    p3: {
+                        title: 'Anwaltskanzlei',
+                        desc: 'Beispiel einer übersichtlichen und seriösen Präsentation mit Rechtsgebieten und Beratungsbuchung.'
+                    }
+                },
+                services: {
+                    title: 'Leistungen',
+                    subtitle: 'Was wir bieten',
+                    s1: {
+                        title: 'Website-Erstellung von Grund auf',
+                        desc: 'Eine maßgeschneiderte Website für Ihr Unternehmen: Design, Texte und Umsetzung. Übersichtlich, schnell und mobilfreundlich.'
+                    },
+                    s2: {
+                        title: 'Redesign bestehender Websites',
+                        desc: 'Wenn Ihre Website langsam oder veraltet ist oder keine Anfragen bringt, frischen wir sie auf und machen sie schneller.'
+                    },
+                    s3: {
+                        title: 'Wartung und Support',
+                        desc: 'Anpassungen von Preisen, Speisekarten und Bildern sowie schnelle Hilfe bei technischen Problemen ohne lange Wartezeiten.'
+                    }
+                },
+                process: {
+                    title: 'So arbeiten wir',
+                    subtitle: 'Von der Idee bis zur fertigen Website',
+                    step1: { title: 'Gespräch', desc: 'Wir besprechen unverbindlich, was Sie brauchen.' },
+                    step2: { title: 'Design', desc: 'Sie erhalten vor der Umsetzung einen Entwurf von Layout und Texten.' },
+                    step3: { title: 'Entwicklung', desc: 'Wir bauen die Website und senden sie Ihnen zur Prüfung und Anpassung.' },
+                    step4: { title: 'Veröffentlichung', desc: 'Die Website geht live und wir bleiben für Fragen an Ihrer Seite.' }
+                },
+                about: {
+                    title: 'Über uns',
+                    subtitle: 'weblo ist eine Digitalagentur, die sich außergewöhnlichen Web-Erlebnissen widmet.',
+                    p1: 'Wir sind auf Partner spezialisiert, die eine zuverlässige digitale Plattform benötigen, um sich vom Wettbewerb abzuheben. Unser Fokus liegt auf kleinen und mittleren Unternehmen, lokalen Betrieben und Handwerkern, die ihr Geschäft ausbauen möchten.',
+                    p2: 'Unser Ansatz basiert auf Einfachheit, Geschwindigkeit und Präzision. Wir entwickeln technisch einwandfreie, visuell ansprechende und leicht zu verwaltende Websites – inklusive kontinuierlichem Support, wenn Sie ihn brauchen.'
+                },
+                contact: {
+                    title: 'Bereit, Ihre digitale Präsenz zu verbessern?',
+                    subtitle: 'Beschreiben Sie uns Ihr Projekt. Unser Team meldet sich innerhalb von 24 Stunden mit einem Lösungsvorschlag. Das Erstgespräch ist kostenlos.',
+                    nameLabel: 'Name',
+                    contactLabel: 'E-Mail oder Telefon',
+                    messageLabel: 'Beschreiben Sie, was Sie benötigen',
+                    submit: 'Anfrage senden'
+                },
+                footer: {
+                    aria: 'Footer-Navigation',
+                    rights: '© 2026 weblo. Alle Rechte vorbehalten.',
+                    contact: 'Kontakt'
+                }
+            },
+            en: {
+                htmlLang: 'en',
+                mailSubject: 'Website inquiry: ',
+                meta: {
+                    title: 'weblo | Digital Agency for Web Design & Development',
+                    description: 'weblo is a digital agency specializing in building modern, fast, and effective websites. We elevate your brand’s digital presence.',
+                    ogTitle: 'weblo | Digital Agency for Web Design & Development',
+                    ogDescription: 'We craft digital experiences that deliver results. Web design, development, and support.'
+                },
+                nav: {
+                    aria: 'Main navigation',
+                    logoAria: 'weblo, back to top',
+                    work: 'Work',
+                    services: 'Services',
+                    process: 'Process',
+                    about: 'About',
+                    cta: 'Book a consultation'
+                },
+                lang: {
+                    aria: 'Language selection'
+                },
+                hero: {
+                    title: 'Digital solutions that drive your business forward.',
+                    intro: 'weblo is an agency that blends top-tier design with clean, functional code. We build high-quality websites for ambitious companies, hospitality venues, and local businesses with one clear goal: boosting conversions and visibility. No templates – tailored strictly to your brand.',
+                    primaryCta: 'Explore our work',
+                    secondaryCta: 'Book a consultation',
+                    perk1: 'Responsive design (Mobile-First)',
+                    perk2: 'Maximum performance',
+                    perk3: 'Reply within 24h'
+                },
+                work: {
+                    title: 'Work',
+                    subtitle: 'Every project is a unique story.',
+                    placeholder: 'Website preview',
+                    badge: 'Concept',
+                    p1: {
+                        title: 'Caffe-bar Happiness',
+                        desc: 'Café website featuring a categorized menu, guest reviews, and a mobile-friendly layout.',
+                        link: 'View project'
+                    },
+                    p2: {
+                        title: 'Hair Salon',
+                        desc: 'Sample salon showcase with services, pricing, and clear contact options for booking.'
+                    },
+                    p3: {
+                        title: 'Law Firm',
+                        desc: 'Sample clean, authoritative presentation highlighting practice areas and consultation booking.'
+                    }
+                },
+                services: {
+                    title: 'Services',
+                    subtitle: 'What we offer',
+                    s1: {
+                        title: 'Custom Website from Scratch',
+                        desc: 'A website tailored to your business: design, copywriting, and development. Clear, fast, and mobile-ready.'
+                    },
+                    s2: {
+                        title: 'Website Redesign',
+                        desc: 'If your current website is slow, outdated, or not bringing in inquiries, we will refresh and speed it up.'
+                    },
+                    s3: {
+                        title: 'Maintenance & Support',
+                        desc: 'Updates to prices, menus, and photos, plus fast technical help whenever something breaks, without long waits.'
+                    }
+                },
+                process: {
+                    title: 'How We Work',
+                    subtitle: 'From idea to launch',
+                    step1: { title: 'Discovery Call', desc: 'We discuss what you need, with zero obligation.' },
+                    step2: { title: 'Design', desc: 'You receive a visual layout and copy draft before development.' },
+                    step3: { title: 'Development', desc: 'We build the website and send it over for your review and edits.' },
+                    step4: { title: 'Launch', desc: 'Your site goes live, and we stay on hand for any questions.' }
+                },
+                about: {
+                    title: 'About Us',
+                    subtitle: 'weblo is a digital agency dedicated to crafting exceptional web experiences.',
+                    p1: 'We specialize in working with partners who need a reliable digital platform that sets them apart from the competition. Our focus is on small and medium businesses, local venues, and skilled trades looking to grow.',
+                    p2: 'Our approach is built on simplicity, speed, and precision. We create websites that are technically seamless, visually compelling, and easy to manage, backed by ongoing support whenever you need it.'
+                },
+                contact: {
+                    title: 'Ready to elevate your digital presence?',
+                    subtitle: 'Tell us about your project. Our team will get back to you within 24 hours with a tailored proposal. Initial consultations are free.',
+                    nameLabel: 'Name',
+                    contactLabel: 'Email or phone',
+                    messageLabel: 'Tell us what you need',
+                    submit: 'Send inquiry'
+                },
+                footer: {
+                    aria: 'Footer navigation',
+                    rights: '© 2026 weblo. All rights reserved.',
+                    contact: 'Contact'
+                }
+            }
+        };
+
+        const dohvatiPrevod = (obj, putanja) =>
+            putanja.split('.').reduce((acc, deo) => (acc && acc[deo] !== undefined ? acc[deo] : null), obj);
+
+        let trenutniJezik = 'sr';
+
+        function postaviJezik(jezik) {
+            const podaci = prevodi[jezik] || prevodi.sr;
+            trenutniJezik = prevodi[jezik] ? jezik : 'sr';
+            document.documentElement.lang = podaci.htmlLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const tekst = dohvatiPrevod(podaci, el.dataset.i18n);
+                if (tekst !== null) el.textContent = tekst;
+            });
+
+            document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+                el.dataset.i18nAttr.split(',').forEach(par => {
+                    const [atribut, kljuc] = par.trim().split(':');
+                    const vrednost = dohvatiPrevod(podaci, kljuc);
+                    if (atribut && vrednost !== null) el.setAttribute(atribut, vrednost);
+                });
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(btn.dataset.lang === trenutniJezik));
+            });
+
+            try {
+                localStorage.setItem('weblo_lang', trenutniJezik);
+            } catch (_) {}
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => postaviJezik(btn.dataset.lang));
+        });
+
+        try {
+            const sacuvan = localStorage.getItem('weblo_lang');
+            if (sacuvan && prevodi[sacuvan]) postaviJezik(sacuvan);
+        } catch (_) {}
+
+        const linkovi = [...document.querySelectorAll('.nav-bar a[href^="#"]')];
+        const obs = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return;
+            linkovi.forEach(a => a.removeAttribute('aria-current'));
+            const a = linkovi.find(l => l.getAttribute('href') === '#' + e.target.id);
+            if (a) a.setAttribute('aria-current', 'true');
+        }), { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY < 150) linkovi.forEach(a => a.removeAttribute('aria-current'));
+        }, { passive: true });
+
+        document.getElementById('forma').addEventListener('submit', e => {
+            e.preventDefault();
+            const f = e.target;
+            const podaci = prevodi[trenutniJezik] || prevodi.sr;
+            const telo = f.poruka.value + '\n\n' + f.ime.value + '\n' + f.kontakt.value;
+            location.href = 'mailto:jakov.milovanovic23@gmail.com?subject=' + encodeURIComponent(podaci.mailSubject + f.ime.value) + '&body=' + encodeURIComponent(telo);
+        });
+    </script>
+</body>
+</html>
