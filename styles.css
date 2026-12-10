@@ -19,7 +19,7 @@ body {
     line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     font-family: "Space Grotesk", sans-serif;
     color: #F4F4FB;
     margin: 0;
@@ -476,6 +476,183 @@ main > .prvo {
     margin: 0;
 }
 
+.paketi-kontejner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+.paket {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2.25rem 2rem;
+    background: #0F0F2A;
+    border: 1px solid rgba(140, 140, 240, 0.22);
+    border-radius: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.paket:hover {
+    transform: translateY(-4px);
+    border-color: rgba(140, 140, 240, 0.45);
+}
+
+.paket-istaknut {
+    background: linear-gradient(160deg, #161645 0%, #0F0F2A 100%);
+    border: 2px solid #FB5607;
+    box-shadow: 0 24px 60px -25px rgba(251, 86, 7, 0.4);
+}
+
+.paket-istaknut:hover {
+    border-color: #FF7A3D;
+}
+
+.bedz-preporuka {
+    position: absolute;
+    top: -0.85rem;
+    right: 1.75rem;
+    padding: 0.25rem 0.85rem;
+    background: #FB5607;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #0B0B17;
+}
+
+.paket-oznaka {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8C8CF0;
+}
+
+.paket-istaknut .paket-oznaka {
+    color: #FB5607;
+}
+
+.paket-vrh h3 {
+    font-size: 1.65rem;
+    margin-bottom: 0.5rem;
+}
+
+.paket-opis {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+}
+
+.paket-cena {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(140, 140, 240, 0.22);
+}
+
+.paket-cena .iznos {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 2.35rem;
+    font-weight: 700;
+    color: #F4F4FB;
+    line-height: 1;
+}
+
+.paket-cena .jednokratno {
+    font-size: 0.9rem;
+    color: #8C8CF0;
+}
+
+.paket-lista {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.paket-lista li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 0.95rem;
+    color: #F4F4FB;
+}
+
+.paket-lista li:not(.istaknuto-odrzavanje)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8C8CF0;
+}
+
+.paket-istaknut .paket-lista li:not(.istaknuto-odrzavanje)::before {
+    background: #FB5607;
+}
+
+.paket-lista li.istaknuto-odrzavanje {
+    padding: 0.65rem 0.85rem;
+    margin-top: 0.25rem;
+    background: rgba(46, 213, 115, 0.1);
+    border: 1px solid rgba(46, 213, 115, 0.35);
+    border-radius: 10px;
+    font-weight: 600;
+    color: #2ED573;
+}
+
+.paket-dugme {
+    margin-top: auto;
+    width: 100%;
+}
+
+.uslovi-saradnje {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    background: #0F0F2A;
+    border: 1px solid rgba(140, 140, 240, 0.22);
+    border-radius: 20px;
+}
+
+.uslovi-saradnje > h3 {
+    font-size: 1.35rem;
+    margin-bottom: 1.5rem;
+}
+
+.uslovi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.uslov-kartica {
+    padding: 1.25rem;
+    background: #0B0B17;
+    border: 1px solid rgba(140, 140, 240, 0.2);
+    border-radius: 14px;
+}
+
+.uslov-kartica h4 {
+    font-size: 1rem;
+    color: #FB5607;
+    margin-bottom: 0.5rem;
+}
+
+.uslov-kartica p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
 .koraci {
     display: flex;
     list-style: none;
@@ -721,6 +898,12 @@ footer {
         border-left: 0;
         border-bottom: 1px solid rgba(140, 140, 240, 0.22);
     }
+    .paketi-kontejner {
+        grid-template-columns: 1fr;
+    }
+    .uslovi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
     .koraci {
         flex-direction: column;
         gap: 1.75rem;
@@ -783,6 +966,15 @@ footer {
     }
     .dugme {
         flex: 1 1 100%;
+    }
+    .paket {
+        padding: 1.75rem 1.35rem;
+    }
+    .uslovi-saradnje {
+        padding: 1.5rem;
+    }
+    .uslovi-grid {
+        grid-template-columns: 1fr;
     }
     .kontakt {
         padding: 2.5rem 1.25rem;
