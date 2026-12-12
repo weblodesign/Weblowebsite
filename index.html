@@ -10,15 +10,16 @@
     <meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Kreiramo digitalna iskustva koja donose rezultate. Web dizajn, razvoj i podrška.">
     <meta property="og:type" content="website">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body id="vrh">
     <header>
         <nav class="nav-bar" data-i18n-attr="aria-label:nav.aria" aria-label="Glavna navigacija">
-            <a href="#vrh" class="logo-link" data-i18n-attr="aria-label:nav.logoAria" aria-label="weblo, na vrh"><img src="weblo-logo.svg" alt="weblo"></a>
+            <a href="#vrh" class="logo-link" data-i18n-attr="aria-label:nav.logoAria" aria-label="weblo, na vrh"><img src="weblo-logo.svg" alt="weblo" width="160" height="36" decoding="async"></a>
             <a href="#radovi" data-i18n="nav.work">Radovi</a>
             <a href="#usluge" data-i18n="nav.services">Usluge</a>
             <a href="#paketi" data-i18n="nav.packages">Paketi</a>
@@ -109,7 +110,6 @@
             <h2 data-i18n="packages.title">Paketi i cene</h2>
             <p class="podnaslov" data-i18n="packages.subtitle">Pristupačne početničke cene, jasan dogovor i uključena podrška bez skrivenih troškova.</p>
             <div class="paketi-kontejner">
-                <!-- PAKET 1: START (50 €) -->
                 <article class="paket">
                     <div class="paket-vrh">
                         <span class="paket-oznaka" data-i18n="packages.start.tag">Osnovni</span>
@@ -130,7 +130,6 @@
                     <a href="#kontakt" class="dugme dugme-sporedno paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
                 </article>
 
-                <!-- PAKET 2: GROWTH (100 €) -->
                 <article class="paket">
                     <div class="paket-vrh">
                         <span class="paket-oznaka" data-i18n="packages.growth.tag">Napredniji</span>
@@ -151,7 +150,6 @@
                     <a href="#kontakt" class="dugme dugme-sporedno paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
                 </article>
 
-                <!-- PAKET 3: PRO (150 € - ISTAKNUT) -->
                 <article class="paket paket-istaknut">
                     <span class="bedz-preporuka" data-i18n="packages.pro.badge">Najtraženiji</span>
                     <div class="paket-vrh">
@@ -173,7 +171,6 @@
                     <a href="#kontakt" class="dugme paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
                 </article>
 
-                <!-- PAKET 4: PREMIUM (200 €) -->
                 <article class="paket paket-premium">
                     <span class="bedz-premium" data-i18n="packages.premium.badge">Kompletan sistem</span>
                     <div class="paket-vrh">
@@ -209,7 +206,7 @@
                     </div>
                     <div class="uslov-kartica">
                         <h4 data-i18n="packages.t3.title">Uključene korekcije</h4>
-                        <p data-i18n="packages.t3.desc">U cenu svakog paketa uključene su do dve runde manjih izmena nakon pregleda prve verzije sajta.</p>
+                        <p data-i18n="packages.t3.desc">U cenu svakog paketa uključene su revizije nakon pregleda prve verzije sajta kako biste bili potpuno zadovoljni.</p>
                     </div>
                     <div class="uslov-kartica">
                         <h4 data-i18n="packages.t4.title">Živi pregled pre kraja</h4>
@@ -231,7 +228,7 @@
         </section>
 
         <section id="o-nama" class="odeljak o-meni">
-            <div class="avatar" aria-hidden="true"><img src="favicon.svg" alt="weblo"></div>
+            <div class="avatar" aria-hidden="true"><img src="favicon.svg" alt="weblo" width="128" height="128" decoding="async"></div>
             <div class="o-meni-tekst">
                 <h2 data-i18n="about.title">O nama</h2>
                 <p class="podnaslov" data-i18n="about.subtitle">weblo je digitalna agencija posvećena kreiranju izuzetnih web iskustava.</p>
@@ -262,7 +259,7 @@
 
     <footer>
         <div class="footer-sadrzaj">
-            <div class="footer-levo"><img src="weblo-logo.svg" alt="weblo"><p data-i18n="footer.rights">© 2026 weblo. Sva prava zadržana.</p></div>
+            <div class="footer-levo"><img src="weblo-logo.svg" alt="weblo" width="140" height="32" decoding="async"><p data-i18n="footer.rights">© 2026 weblo. Sva prava zadržana.</p></div>
             <nav class="footer-linkovi" data-i18n-attr="aria-label:footer.aria" aria-label="Footer navigacija">
                 <a href="#radovi" data-i18n="nav.work">Radovi</a><a href="#usluge" data-i18n="nav.services">Usluge</a><a href="#paketi" data-i18n="nav.packages">Paketi</a><a href="#proces" data-i18n="nav.process">Proces</a><a href="#kontakt" data-i18n="footer.contact">Kontakt</a>
             </nav>
@@ -762,6 +759,10 @@
         const dohvatiPrevod = (obj, putanja) =>
             putanja.split('.').reduce((acc, deo) => (acc && acc[deo] !== undefined ? acc[deo] : null), obj);
 
+        const i18nElements = [...document.querySelectorAll('[data-i18n]')];
+        const i18nAttrElements = [...document.querySelectorAll('[data-i18n-attr]')];
+        const langButtons = [...document.querySelectorAll('.lang-btn')];
+
         let trenutniJezik = 'sr';
 
         function postaviJezik(jezik) {
@@ -769,12 +770,12 @@
             trenutniJezik = prevodi[jezik] ? jezik : 'sr';
             document.documentElement.lang = podaci.htmlLang;
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
+            i18nElements.forEach(el => {
                 const tekst = dohvatiPrevod(podaci, el.dataset.i18n);
                 if (tekst !== null) el.textContent = tekst;
             });
 
-            document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+            i18nAttrElements.forEach(el => {
                 el.dataset.i18nAttr.split(',').forEach(par => {
                     const [atribut, kljuc] = par.trim().split(':');
                     const vrednost = dohvatiPrevod(podaci, kljuc);
@@ -782,7 +783,7 @@
                 });
             });
 
-            document.querySelectorAll('.lang-btn').forEach(btn => {
+            langButtons.forEach(btn => {
                 btn.setAttribute('aria-pressed', String(btn.dataset.lang === trenutniJezik));
             });
 
@@ -791,7 +792,7 @@
             } catch (_) {}
         }
 
-        document.querySelectorAll('.lang-btn').forEach(btn => {
+        langButtons.forEach(btn => {
             btn.addEventListener('click', () => postaviJezik(btn.dataset.lang));
         });
 
@@ -801,24 +802,31 @@
         } catch (_) {}
 
         const linkovi = [...document.querySelectorAll('.nav-bar a[href^="#"]')];
-        const obs = new IntersectionObserver(es => es.forEach(e => {
-            if (!e.isIntersecting) return;
-            linkovi.forEach(a => a.removeAttribute('aria-current'));
-            const a = linkovi.find(l => l.getAttribute('href') === '#' + e.target.id);
-            if (a) a.setAttribute('aria-current', 'true');
-        }), { rootMargin: '-40% 0px -55% 0px' });
+        const linkPoIdi = new Map(linkovi.map(a => [a.getAttribute('href').slice(1), a]));
+        let aktivniLink = null;
+
+        const obs = new IntersectionObserver(es => {
+            es.forEach(e => {
+                if (!e.isIntersecting) return;
+                if (aktivniLink) aktivniLink.removeAttribute('aria-current');
+                const sledeci = linkPoIdi.get(e.target.id) || null;
+                if (sledeci) sledeci.setAttribute('aria-current', 'true');
+                aktivniLink = sledeci;
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
         document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 
-        window.addEventListener('scroll', () => {
-            if (window.scrollY < 150) linkovi.forEach(a => a.removeAttribute('aria-current'));
-        }, { passive: true });
-
-        document.getElementById('forma').addEventListener('submit', e => {
+        const forma = document.getElementById('forma');
+        forma.addEventListener('submit', e => {
             e.preventDefault();
-            const f = e.target;
             const podaci = prevodi[trenutniJezik] || prevodi.sr;
-            const telo = f.poruka.value + '\n\n' + f.ime.value + '\n' + f.kontakt.value;
-            location.href = 'mailto:jakov.milovanovic23@gmail.com?subject=' + encodeURIComponent(podaci.mailSubject + f.ime.value) + '&body=' + encodeURIComponent(telo);
+            const ime = forma.ime.value.trim();
+            const kontakt = forma.kontakt.value.trim();
+            const poruka = forma.poruka.value.trim();
+            const telo = `${poruka}\n\n${ime}\n${kontakt}`;
+            const url = `mailto:jakov.milovanovic23@gmail.com?subject=${encodeURIComponent(podaci.mailSubject + ime)}&body=${encodeURIComponent(telo)}`;
+            window.location.assign(url);
         });
     </script>
 </body>
