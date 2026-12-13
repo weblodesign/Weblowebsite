@@ -835,42 +835,6 @@
 
         document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 
-        // Animacije pri ulasku elemenata u vidno polje.
-        // Ako browser ne podržava IntersectionObserver ili je uključen reduced-motion,
-        // sadržaj ostaje odmah vidljiv i potpuno funkcionalan.
-        const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!motionOff && 'IntersectionObserver' in window) {
-            const revealTargets = document.querySelectorAll(
-                '.odeljak > h2, .odeljak > .podnaslov, .sajt1, .usluga, .paket, ' +
-                '.uslov-kartica, .korak, .o-meni, .kontakt, .prvo-tekst'
-            );
-
-            revealTargets.forEach((el, index) => {
-                el.classList.add('reveal-on-scroll');
-                const siblings = el.parentElement
-                    ? [...el.parentElement.children].filter(child => child.classList.contains('reveal-on-scroll'))
-                    : [];
-                el.style.setProperty('--reveal-delay', `${Math.min(siblings.length - 1, 4) * 90}ms`);
-            });
-
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                });
-            }, {
-                threshold: 0.12,
-                rootMargin: '0px 0px -45px 0px'
-            });
-
-            revealTargets.forEach(el => revealObserver.observe(el));
-        }
-
-        // Oznaka za animaciju ulaznog hero sadržaja.
-        const heroTitle = document.querySelector('.prvo-tekst h1');
-        if (heroTitle && !motionOff) heroTitle.classList.add('hero-title-animate');
-
         const forma = document.getElementById('forma');
         forma.addEventListener('submit', e => {
             e.preventDefault();
