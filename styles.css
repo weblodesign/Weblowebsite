@@ -582,28 +582,6 @@ main > .prvo {
     color: #B4B6DD;
 }
 
-.paket-premium {
-    background: linear-gradient(160deg, #14143B 0%, #0F0F2A 100%);
-    border-color: rgba(140, 140, 240, 0.5);
-}
-
-.paket-premium .paket-oznaka {
-    color: #2ED573;
-}
-
-.bedz-premium {
-    position: absolute;
-    top: -0.85rem;
-    right: 1.75rem;
-    padding: 0.25rem 0.85rem;
-    background: #8C8CF0;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #0B0B17;
-}
-
 .paket-lista {
     list-style: none;
     margin: 0 0 2rem;
@@ -648,12 +626,6 @@ main > .prvo {
 .paket-dugme {
     margin-top: auto;
     width: 100%;
-}
-
-@media (min-width: 861px) {
-    .paket-premium {
-        grid-column: 1 / -1;
-    }
 }
 
 .uslovi-saradnje {
