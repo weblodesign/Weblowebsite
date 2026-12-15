@@ -18,19 +18,50 @@
 </head>
 <body id="vrh">
     <header>
-        <nav class="nav-bar" data-i18n-attr="aria-label:nav.aria" aria-label="Glavna navigacija">
-            <a href="#vrh" class="logo-link" data-i18n-attr="aria-label:nav.logoAria" aria-label="weblo, na vrh"><img src="weblo-logo.svg" alt="weblo" width="160" height="36" decoding="async"></a>
-            <a href="#radovi" data-i18n="nav.work">Radovi</a>
-            <a href="#usluge" data-i18n="nav.services">Usluge</a>
-            <a href="#paketi" data-i18n="nav.packages">Paketi</a>
-            <a href="#proces" data-i18n="nav.process">Proces</a>
-            <a href="#o-nama" data-i18n="nav.about">O nama</a>
-            <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
+        <nav class="nav-bar" id="glavna-navigacija" data-i18n-attr="aria-label:nav.aria" aria-label="Glavna navigacija">
+            <a href="#vrh" class="logo-link" data-i18n-attr="aria-label:nav.logoAria" aria-label="weblo, na vrh">
+                <img src="weblo-logo.svg" alt="weblo" width="160" height="36" decoding="async">
+            </a>
+
+            <div class="nav-panel" id="mobilni-meni">
+                <ul class="nav-linkovi">
+                    <li><a href="#radovi" data-i18n="nav.work">Radovi</a></li>
+                    <li><a href="#usluge" data-i18n="nav.services">Usluge</a></li>
+                    <li><a href="#paketi" data-i18n="nav.packages">Paketi</a></li>
+                    <li><a href="#proces" data-i18n="nav.process">Proces</a></li>
+                    <li><a href="#o-nama" data-i18n="nav.about">O nama</a></li>
+                </ul>
+
+                <div class="nav-mobilni-dodaci">
+                    <div class="lang-switch lang-switch--mobile" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
+                        <button type="button" class="lang-btn" data-lang="sr" aria-pressed="true">SR</button>
+                        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+                        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                    </div>
+                    <a href="#kontakt" class="nav-cta nav-cta--mobile" data-i18n="nav.cta">Zakažite konsultacije</a>
+                </div>
+            </div>
+
+            <div class="lang-switch lang-switch--desktop" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
                 <button type="button" class="lang-btn" data-lang="sr" aria-pressed="true">SR</button>
                 <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
                 <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
             </div>
-            <a href="#kontakt" class="nav-cta" data-i18n="nav.cta">Zakažite konsultacije</a>
+
+            <a href="#kontakt" class="nav-cta nav-cta--desktop" data-i18n="nav.cta">Zakažite konsultacije</a>
+
+            <button
+                type="button"
+                class="hamburger-btn"
+                aria-label="Otvori navigacioni meni"
+                aria-expanded="false"
+                aria-controls="mobilni-meni">
+                <span class="hamburger-linije" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
         </nav>
     </header>
 
@@ -815,7 +846,7 @@
             if (sacuvan && prevodi[sacuvan]) postaviJezik(sacuvan);
         } catch (_) {}
 
-        const linkovi = [...document.querySelectorAll('.nav-bar a[href^="#"]')];
+        const linkovi = [...document.querySelectorAll('.nav-linkovi a[href^="#"]')];
         const linkPoIdi = new Map(linkovi.map(a => [a.getAttribute('href').slice(1), a]));
         let aktivniLink = null;
 
@@ -830,6 +861,70 @@
         }, { rootMargin: '-40% 0px -55% 0px' });
 
         document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+
+        (() => {
+            const hamburgerBtn = document.querySelector('.hamburger-btn');
+            const navPanel = document.getElementById('mobilni-meni');
+            const navBar = document.querySelector('.nav-bar');
+            const mobileMq = window.matchMedia('(max-width: 768px)');
+
+            if (!hamburgerBtn || !navPanel) return;
+
+            function otvoriMeni() {
+                navPanel.classList.add('is-open');
+                hamburgerBtn.setAttribute('aria-expanded', 'true');
+                hamburgerBtn.setAttribute('aria-label', 'Zatvori navigacioni meni');
+
+                const prviLink = navPanel.querySelector('a, button');
+                if (prviLink) prviLink.focus();
+            }
+
+            function zatvoriMeni(vratiFokus = false) {
+                const daLiJeOtvoren = navPanel.classList.contains('is-open');
+                navPanel.classList.remove('is-open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+                hamburgerBtn.setAttribute('aria-label', 'Otvori navigacioni meni');
+
+                if (daLiJeOtvoren && vratiFokus) {
+                    hamburgerBtn.focus();
+                }
+            }
+
+            hamburgerBtn.addEventListener('click', () => {
+                const jeOtvoren = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+                if (jeOtvoren) {
+                    zatvoriMeni(false);
+                } else {
+                    otvoriMeni();
+                }
+            });
+
+            navPanel.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]');
+                if (link) {
+                    zatvoriMeni(false);
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!navPanel.classList.contains('is-open')) return;
+                if (navBar && !navBar.contains(e.target)) {
+                    zatvoriMeni(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && navPanel.classList.contains('is-open')) {
+                    zatvoriMeni(true);
+                }
+            });
+
+            mobileMq.addEventListener('change', (e) => {
+                if (!e.matches) {
+                    zatvoriMeni(false);
+                }
+            });
+        })();
 
         const forma = document.getElementById('forma');
         forma.addEventListener('submit', e => {
