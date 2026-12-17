@@ -17,10 +17,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body id="vrh">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <header>
         <nav class="nav-bar" id="glavna-navigacija" data-i18n-attr="aria-label:nav.aria" aria-label="Glavna navigacija">
             <a href="#vrh" class="logo-link" data-i18n-attr="aria-label:nav.logoAria" aria-label="weblo, na vrh">
                 <img src="weblo-logo.svg" alt="weblo" width="160" height="36" decoding="async">
+                <span class="status-pill"><i></i><span data-i18n="nav.status">Slobodni za projekte</span></span>
             </a>
 
             <div class="nav-panel" id="mobilni-meni">
@@ -29,20 +33,16 @@
                     <li><a href="#usluge" data-i18n="nav.services">Usluge</a></li>
                     <li><a href="#paketi" data-i18n="nav.packages">Paketi</a></li>
                     <li><a href="#proces" data-i18n="nav.process">Proces</a></li>
+                    <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
                     <li><a href="#o-nama" data-i18n="nav.about">O nama</a></li>
                 </ul>
 
                 <div class="nav-mobilni-dodaci">
-                    <div class="lang-switch lang-switch--mobile" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
-                        <button type="button" class="lang-btn" data-lang="sr" aria-pressed="true">SR</button>
-                        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
-                        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-                    </div>
                     <a href="#kontakt" class="nav-cta nav-cta--mobile" data-i18n="nav.cta">Zakažite konsultacije</a>
                 </div>
             </div>
 
-            <div class="lang-switch lang-switch--desktop" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
+            <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Izbor jezika">
                 <button type="button" class="lang-btn" data-lang="sr" aria-pressed="true">SR</button>
                 <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
                 <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -66,63 +66,133 @@
     </header>
 
     <main>
+        <!-- HERO -->
         <section class="prvo">
             <div class="prvo-tekst">
-                <h1 data-i18n="hero.title">Digitalna rešenja koja pokreću vaš biznis.</h1>
+                <div class="hero-badge">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span data-i18n="hero.badge">Digitalna agencija · Web dizajn & Razvoj</span>
+                </div>
+                <h1>
+                    <span data-i18n="hero.titlePrefix">Digitalna rešenja koja pokreću</span>
+                    <span class="rotating-wrap"><span id="rotirajuca-rec" class="rotating-word">vaš biznis.</span></span>
+                </h1>
                 <p class="uvod" data-i18n="hero.intro">weblo je agencija koja spaja vrhunski dizajn i funkcionalan kod. Kreiramo visokokvalitetne sajtove za ambiciozne kompanije, ugostitelje i zanatlije, sa jasnim ciljem: povećanje konverzija i vidljivosti. Bez šablona – samo krojeno po meri vašeg brenda.</p>
                 <div class="dugmad1">
                     <a class="dugme" href="#radovi" data-i18n="hero.primaryCta">Istražite naše radove</a>
-                    <a class="dugme dugme-sporedno" href="#kontakt" data-i18n="hero.secondaryCta">Zakažite konsultacije</a>
+                    <a class="dugme dugme-sporedno" href="#paketi" data-i18n="hero.secondaryCta">Pregledajte pakete</a>
                 </div>
                 <ul class="dostignuca">
                     <li data-i18n="hero.perk1">Responzivan dizajn (Mobile-First)</li>
-                    <li data-i18n="hero.perk2">Maksimalne performanse</li>
+                    <li data-i18n="hero.perk2">Maksimalne performanse (90+ PageSpeed)</li>
                     <li data-i18n="hero.perk3">Odgovor u roku od 24h</li>
                 </ul>
             </div>
-            <div class="okvir prvo-slika" aria-hidden="true">
-                <div class="okvir-telo skelet">
-                    <i class="s s-naslov"></i><i class="s s-linija"></i><i class="s s-linija kratko"></i><i class="s s-dugme"></i>
-                    <div class="s-red"><i></i><i></i><i></i></div>
+
+            <!-- Interaktivni Browser Preview -->
+            <div class="hero-preview-wrapper">
+                <div class="okvir prvo-slika hero-browser">
+                    <div class="browser-top">
+                        <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <div class="browser-url" id="browser-url">weblodesign.github.io/Jovanovic-kancelarija/</div>
+                        <span class="browser-live"><i></i>LIVE</span>
+                    </div>
+                    <div class="hero-tabs" role="tablist" aria-label="Pregled projekata">
+                        <button type="button" class="hero-tab is-active" data-target="advkanc.webp" data-url="weblodesign.github.io/Jovanovic-kancelarija/" data-label="Advokatska kancelarija Jovanović">Jovanović</button>
+                        <button type="button" class="hero-tab" data-target="zrno.webp" data-url="weblodesign.github.io/Cafe-zrno/" data-label="Cafe Zrno">Cafe Zrno</button>
+                        <button type="button" class="hero-tab" data-target="Lux.webp" data-url="weblodesign.github.io/Lux/" data-label="Studio Lux">Studio Lux</button>
+                    </div>
+                    <div class="okvir-telo preview-wrap hero-preview-body">
+                        <img id="hero-preview-img" src="advkanc.webp" alt="Advokatska kancelarija Jovanović pregled sajta" decoding="async">
+                    </div>
+                </div>
+                <div class="floating-metric metric-1">
+                    <strong>98/100</strong>
+                    <span data-i18n="hero.metric1">Performance & SEO</span>
+                </div>
+                <div class="floating-metric metric-2">
+                    <strong>~0.8s</strong>
+                    <span data-i18n="hero.metric2">Brzina učitavanja</span>
                 </div>
             </div>
         </section>
 
+        <!-- STATS STRIP -->
+        <section class="stats-strip" aria-label="Ključni pokazatelji">
+            <div class="stat-item">
+                <strong>50 €</strong>
+                <span data-i18n="stats.s1">Početna cena sajta</span>
+            </div>
+            <div class="stat-item">
+                <strong>24h</strong>
+                <span data-i18n="stats.s2">Maksimalno vreme odgovora</span>
+            </div>
+            <div class="stat-item">
+                <strong>100%</strong>
+                <span data-i18n="stats.s3">Kod po meri (bez šablona)</span>
+            </div>
+            <div class="stat-item">
+                <strong>6 meseci</strong>
+                <span data-i18n="stats.s4">Besplatnog održavanja uključeno</span>
+            </div>
+        </section>
+
+        <!-- RADOVI -->
         <section id="radovi" class="odeljak">
-            <h2 data-i18n="work.title">Radovi</h2>
-            <p class="podnaslov" data-i18n="work.subtitle">Svaki projekat je jedinstvena priča.</p>
+            <div class="section-head">
+                <div>
+                    <h2 data-i18n="work.title">Radovi</h2>
+                    <p class="podnaslov" data-i18n="work.subtitle">Svaki projekat je jedinstvena priča.</p>
+                </div>
+                <div class="filter-pills" role="group" aria-label="Filter radova">
+                    <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="work.filterAll">Svi</button>
+                    <button type="button" class="filter-btn" data-filter="law" data-i18n="work.filterLaw">Pravo</button>
+                    <button type="button" class="filter-btn" data-filter="cafe" data-i18n="work.filterCafe">Ugostiteljstvo</button>
+                    <button type="button" class="filter-btn" data-filter="salon" data-i18n="work.filterSalon">Salon & Estetika</button>
+                </div>
+            </div>
+
             <div class="kontejner-radovi">
-                <article class="sajt1">
+                <article class="sajt1" data-category="law">
                     <a href="https://weblodesign.github.io/Jovanovic-kancelarija/" target="_blank" rel="noopener" class="okvir okvir-link" aria-label="Advokatska kancelarija Jovanović">
                         <div class="okvir-telo preview-wrap">
                             <img src="advkanc.webp" alt="Advokatska kancelarija Jovanović pregled sajta" loading="lazy" decoding="async">
                         </div>
                     </a>
-                    <span class="oznaka" data-i18n="work.p1.tag">Pravo & Konsalting</span>
+                    <div class="card-meta-row">
+                        <span class="oznaka" data-i18n="work.p1.tag">Pravo & Konsalting</span>
+                        <button type="button" class="quick-view-btn" data-project="p1" data-img="advkanc.webp" data-link="https://weblodesign.github.io/Jovanovic-kancelarija/" data-i18n="work.quickView">Brzi pregled</button>
+                    </div>
                     <h3 class="naziv" data-i18n="work.p1.title">Advokatska kancelarija Jovanović</h3>
                     <p class="opis" data-i18n="work.p1.desc">Moderna i pouzdana prezentacija kancelarije sa pregledom oblasti prava, timom i direktnim zakazivanjem konsultacija.</p>
                     <a href="https://weblodesign.github.io/Jovanovic-kancelarija/" target="_blank" rel="noopener" data-i18n="work.viewProject">Pogledajte sajt →</a>
                 </article>
 
-                <article class="sajt1">
+                <article class="sajt1" data-category="cafe">
                     <a href="https://weblodesign.github.io/Cafe-zrno/" target="_blank" rel="noopener" class="okvir okvir-link" aria-label="Cafe Zrno">
                         <div class="okvir-telo preview-wrap">
                             <img src="zrno.webp" alt="Cafe Zrno pregled sajta" loading="lazy" decoding="async">
                         </div>
                     </a>
-                    <span class="oznaka" data-i18n="work.p2.tag">Ugostiteljstvo</span>
+                    <div class="card-meta-row">
+                        <span class="oznaka" data-i18n="work.p2.tag">Ugostiteljstvo</span>
+                        <button type="button" class="quick-view-btn" data-project="p2" data-img="zrno.webp" data-link="https://weblodesign.github.io/Cafe-zrno/" data-i18n="work.quickView">Brzi pregled</button>
+                    </div>
                     <h3 class="naziv" data-i18n="work.p2.title">Cafe Zrno</h3>
                     <p class="opis" data-i18n="work.p2.desc">Sajt specialty kafića sa kategorisanim menijem, pričom brenda, lokacijom i dizajnom prilagođenim mobilnim uređajima.</p>
                     <a href="https://weblodesign.github.io/Cafe-zrno/" target="_blank" rel="noopener" data-i18n="work.viewProject">Pogledajte sajt →</a>
                 </article>
 
-                <article class="sajt1">
+                <article class="sajt1" data-category="salon">
                     <a href="https://weblodesign.github.io/Lux/" target="_blank" rel="noopener" class="okvir okvir-link" aria-label="Lux">
                         <div class="okvir-telo preview-wrap">
                             <img src="Lux.webp" alt="Lux pregled sajta" loading="lazy" decoding="async">
                         </div>
                     </a>
-                    <span class="oznaka" data-i18n="work.p3.tag">Salon & Estetika</span>
+                    <div class="card-meta-row">
+                        <span class="oznaka" data-i18n="work.p3.tag">Salon & Estetika</span>
+                        <button type="button" class="quick-view-btn" data-project="p3" data-img="Lux.webp" data-link="https://weblodesign.github.io/Lux/" data-i18n="work.quickView">Brzi pregled</button>
+                    </div>
                     <h3 class="naziv" data-i18n="work.p3.title">Lux</h3>
                     <p class="opis" data-i18n="work.p3.desc">Elegantna web prezentacija sa pregledom usluga, cenovnikom, galerijom i brzim kontaktom za zakazivanje termina.</p>
                     <a href="https://weblodesign.github.io/Lux/" target="_blank" rel="noopener" data-i18n="work.viewProject">Pogledajte sajt →</a>
@@ -130,21 +200,25 @@
             </div>
         </section>
 
+        <!-- USLUGE -->
         <section id="usluge" class="odeljak">
             <h2 data-i18n="services.title">Usluge</h2>
             <p class="podnaslov" data-i18n="services.subtitle">Šta nudimo</p>
             <div class="usluge">
                 <article class="usluga">
+                    <span class="usluga-broj">01</span>
                     <span class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
                     <h3 data-i18n="services.s1.title">Izrada sajta od nule</h3>
                     <p data-i18n="services.s1.desc">Sajt po meri vašeg biznisa: moderan dizajn, jasni tekstovi i brza izrada prilagođena telefonima.</p>
                 </article>
                 <article class="usluga">
+                    <span class="usluga-broj">02</span>
                     <span class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M3 21v-5h5M21 3v5h-5"/></svg></span>
                     <h3 data-i18n="services.s2.title">Redizajn postojećeg sajta</h3>
                     <p data-i18n="services.s2.desc">Ako vaš sajt izgleda zastarelo, sporo se učitava ili ne donosi upite, dajemo mu moderan izgled i bolju preglednost.</p>
                 </article>
                 <article class="usluga">
+                    <span class="usluga-broj">03</span>
                     <span class="ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 9.6 18.4 6 20 4l-2-2-2 1.6a4 4 0 0 0-1.3 2.7zM14 10 3 21"/></svg></span>
                     <h3 data-i18n="services.s3.title">Održavanje i podrška</h3>
                     <p data-i18n="services.s3.desc">Redovne izmene cena, ponude i fotografija, uz brzu tehničku podršku kad god vam zatreba.</p>
@@ -152,11 +226,79 @@
             </div>
         </section>
 
+        <!-- PAKETI -->
         <section id="paketi" class="odeljak">
-            <h2 data-i18n="packages.title">Paketi i cene</h2>
-            <p class="podnaslov" data-i18n="packages.subtitle">Specijalne početničke cene, jasan dogovor i uključena podrška bez skrivenih troškova.</p>
+            <div class="section-head">
+                <div>
+                    <h2 data-i18n="packages.title">Paketi i cene</h2>
+                    <p class="podnaslov" data-i18n="packages.subtitle">Specijalne početničke cene, jasan dogovor i uključena podrška bez skrivenih troškova.</p>
+                </div>
+                <button type="button" class="toggle-table-btn" id="toggle-compare-btn" aria-expanded="false" data-i18n="packages.compareBtn">Prikaži tabelu poređenja</button>
+            </div>
+
+            <!-- Uporedna tabela -->
+            <div class="compare-wrap" id="compare-table" hidden>
+                <div class="compare-scroll">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="packages.table.feature">Karakteristika</th>
+                                <th>START<br><small>50 €</small></th>
+                                <th>REDESIGN<br><small>75 €</small></th>
+                                <th>GROWTH<br><small>100 €</small></th>
+                                <th class="th-highlight">PRO<br><small>150 €</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-i18n="packages.table.r1">Broj stranica / sekcija</td>
+                                <td data-i18n="packages.table.r1s">1 (One-page)</td>
+                                <td data-i18n="packages.table.r1r">Postojeća + nova struktura</td>
+                                <td data-i18n="packages.table.r1g">Do 3 stranice</td>
+                                <td data-i18n="packages.table.r1p">Do 5 stranica</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="packages.table.r2">Mobile-First & Brzina</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="packages.table.r3">Kontakt forma & Mapa</td>
+                                <td data-i18n="packages.table.r3s">Brzi poziv / mreže + mapa</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="packages.table.r4">Osnovni SEO za Google</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>✓</td>
+                                <td data-i18n="packages.table.r4p">✓ + Social Share Preview</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="packages.table.r5">Krugovi revizija</td>
+                                <td data-i18n="packages.table.r5s">Osnovno sređivanje</td>
+                                <td data-i18n="packages.table.r5r">1 krug</td>
+                                <td data-i18n="packages.table.r5g">1 krug</td>
+                                <td data-i18n="packages.table.r5p">2 kruga + uputstvo</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="packages.table.r6">Domen i hosting</td>
+                                <td data-i18n="packages.table.r6s">✓ Uključen domen</td>
+                                <td data-i18n="packages.table.r6r">✓ Uključen domen</td>
+                                <td data-i18n="packages.table.r6g">✓ Uključen domen</td>
+                                <td data-i18n="packages.table.r6p">✓ Uključen domen + 1 god. održavanja</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <div class="paketi-kontejner">
-                <article class="paket">
+                <article class="paket" data-package="start" data-price="50">
                     <div class="paket-vrh">
                         <span class="paket-oznaka" data-i18n="packages.start.tag">Osnovni</span>
                         <h3 data-i18n="packages.start.name">START</h3>
@@ -171,12 +313,12 @@
                         <li data-i18n="packages.start.f2">Potpuno prilagođavanje mobilnim ekranima (Mobile-First)</li>
                         <li data-i18n="packages.start.f3">Dugmad za brz kontakt (poziv, Instagram, WhatsApp/Viber) + mapa</li>
                         <li data-i18n="packages.start.f4">Usklađivanje boja, tipografije i osnovna obrada slika</li>
-                        <li class="istaknuto-odrzavanje" data-i18n="packages.start.f5">✓ Uključeno 6 meseci besplatnog održavanja</li>
+                        <li class="istaknuto-odrzavanje" data-i18n="packages.start.f5">✓ Uključen domen + 6 meseci besplatnog održavanja</li>
                     </ul>
-                    <a href="#kontakt" class="dugme dugme-sporedno paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
+                    <button type="button" class="dugme dugme-sporedno paket-dugme" data-select-package="start" data-i18n="packages.cta">Izaberite paket</button>
                 </article>
 
-                <article class="paket">
+                <article class="paket" data-package="redesign" data-price="75">
                     <div class="paket-vrh">
                         <span class="paket-oznaka" data-i18n="packages.redesign.tag">Osveženje sajta</span>
                         <h3 data-i18n="packages.redesign.name">REDESIGN</h3>
@@ -191,12 +333,12 @@
                         <li data-i18n="packages.redesign.f2">Prilagođavanje mobilnim uređajima (Mobile-First) i brže učitavanje</li>
                         <li data-i18n="packages.redesign.f3">Prebacivanje i sređivanje postojećih tekstova, cenovnika i slika</li>
                         <li data-i18n="packages.redesign.f4">Dugmad za brz kontakt / forma, društvene mreže i mapa</li>
-                        <li class="istaknuto-odrzavanje" data-i18n="packages.redesign.f5">✓ 1 krug izmena + 6 meseci besplatnog održavanja</li>
+                        <li class="istaknuto-odrzavanje" data-i18n="packages.redesign.f5">✓ Uključen domen + 1 krug izmena + 6 meseci besplatnog održavanja</li>
                     </ul>
-                    <a href="#kontakt" class="dugme dugme-sporedno paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
+                    <button type="button" class="dugme dugme-sporedno paket-dugme" data-select-package="redesign" data-i18n="packages.cta">Izaberite paket</button>
                 </article>
 
-                <article class="paket">
+                <article class="paket" data-package="growth" data-price="100">
                     <div class="paket-vrh">
                         <span class="paket-oznaka" data-i18n="packages.growth.tag">Napredniji</span>
                         <h3 data-i18n="packages.growth.name">GROWTH</h3>
@@ -211,12 +353,12 @@
                         <li data-i18n="packages.growth.f2">Dizajn u bojama vašeg brenda i pregledna galerija radova</li>
                         <li data-i18n="packages.growth.f3">Kontakt forma za upite + društvene mreže i mapa lokacije</li>
                         <li data-i18n="packages.growth.f4">Osnovni SEO (podešavanje naslova i opisa stranica za Google)</li>
-                        <li class="istaknuto-odrzavanje" data-i18n="packages.growth.f5">✓ 1 krug izmena + 6 meseci besplatnog održavanja</li>
+                        <li class="istaknuto-odrzavanje" data-i18n="packages.growth.f5">✓ Uključen domen + 1 krug izmena + 6 meseci besplatnog održavanja</li>
                     </ul>
-                    <a href="#kontakt" class="dugme dugme-sporedno paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
+                    <button type="button" class="dugme dugme-sporedno paket-dugme" data-select-package="growth" data-i18n="packages.cta">Izaberite paket</button>
                 </article>
 
-                <article class="paket paket-istaknut">
+                <article class="paket paket-istaknut" data-package="pro" data-price="150">
                     <span class="bedz-preporuka" data-i18n="packages.pro.badge">Najtraženiji</span>
                     <div class="paket-vrh">
                         <span class="paket-oznaka" data-i18n="packages.pro.tag">Preporuka</span>
@@ -232,9 +374,9 @@
                         <li data-i18n="packages.pro.f2">Unikatan dizajn po meri, hover efekti i glatke animacije</li>
                         <li data-i18n="packages.pro.f3">Detaljan cenovnik/ponuda, FAQ sekcija i recenzije klijenata</li>
                         <li data-i18n="packages.pro.f4">Osnovni SEO + optimizacija prikaza linka za Instagram i WhatsApp</li>
-                        <li class="istaknuto-odrzavanje" data-i18n="packages.pro.f5">✓ 2 kruga revizija + uputstvo + 1 godina održavanja</li>
+                        <li class="istaknuto-odrzavanje" data-i18n="packages.pro.f5">✓ Uključen domen + 2 kruga revizija + uputstvo + 1 godina održavanja</li>
                     </ul>
-                    <a href="#kontakt" class="dugme paket-dugme" data-i18n="packages.cta">Izaberite paket</a>
+                    <button type="button" class="dugme paket-dugme" data-select-package="pro" data-i18n="packages.cta">Izaberite paket</button>
                 </article>
             </div>
 
@@ -246,8 +388,8 @@
                         <p data-i18n="packages.t1.desc">Prvih nekoliko klijenata dobija nižu promotivnu cenu u zamenu za iskrenu recenziju i dozvolu za prikaz sajta u portfoliju.</p>
                     </div>
                     <div class="uslov-kartica">
-                        <h4 data-i18n="packages.t2.title">Hosting i domen</h4>
-                        <p data-i18n="packages.t2.desc">Cena obuhvata kompletnu izradu sajta, dok se domen i hosting dogovaraju posebno ili postavljaju na besplatno rešenje po dogovoru.</p>
+                        <h4 data-i18n="packages.t2.title">Domen i hosting uključeni</h4>
+                        <p data-i18n="packages.t2.desc">Domen (prva godina registracije) i postavljanje sajta na hosting su uključeni u cenu projekta, bez skrivenih troškova.</p>
                     </div>
                     <div class="uslov-kartica">
                         <h4 data-i18n="packages.t3.title">Uključene korekcije</h4>
@@ -261,17 +403,47 @@
             </div>
         </section>
 
+        <!-- PROCES -->
         <section id="proces" class="odeljak">
             <h2 data-i18n="process.title">Kako radimo</h2>
             <p class="podnaslov" data-i18n="process.subtitle">Od ideje do gotovog sajta</p>
             <ol class="koraci">
-                <li class="korak"><span class="krug">1</span><h3 data-i18n="process.step1.title">Razgovor</h3><p data-i18n="process.step1.desc">Dogovaramo šta vam treba, bez obaveze.</p></li>
-                <li class="korak"><span class="krug">2</span><h3 data-i18n="process.step2.title">Dizajn</h3><p data-i18n="process.step2.desc">Dobijate skicu izgleda i tekstova pre izrade.</p></li>
-                <li class="korak"><span class="krug">3</span><h3 data-i18n="process.step3.title">Izrada</h3><p data-i18n="process.step3.desc">Pravimo sajt i šaljemo vam ga na pregled i izmene.</p></li>
-                <li class="korak"><span class="krug">4</span><h3 data-i18n="process.step4.title">Objava</h3><p data-i18n="process.step4.desc">Sajt ide uživo, a mi ostajemo tu za pitanja.</p></li>
+                <li class="korak"><span class="krug">1</span><span class="korak-vreme" data-i18n="process.step1.time">Dan 1</span><h3 data-i18n="process.step1.title">Razgovor</h3><p data-i18n="process.step1.desc">Dogovaramo šta vam treba, bez obaveze.</p></li>
+                <li class="korak"><span class="krug">2</span><span class="korak-vreme" data-i18n="process.step2.time">Dan 2–3</span><h3 data-i18n="process.step2.title">Dizajn</h3><p data-i18n="process.step2.desc">Dobijate skicu izgleda i tekstova pre izrade.</p></li>
+                <li class="korak"><span class="krug">3</span><span class="korak-vreme" data-i18n="process.step3.time">Dan 3–5</span><h3 data-i18n="process.step3.title">Izrada</h3><p data-i18n="process.step3.desc">Pravimo sajt i šaljemo vam ga na pregled i izmene.</p></li>
+                <li class="korak"><span class="krug">4</span><span class="korak-vreme" data-i18n="process.step4.time">Dan 5–7</span><h3 data-i18n="process.step4.title">Objava</h3><p data-i18n="process.step4.desc">Sajt ide uživo, a mi ostajemo tu za pitanja.</p></li>
             </ol>
         </section>
 
+        <!-- FAQ -->
+        <section id="faq" class="odeljak">
+            <h2 data-i18n="faq.title">Česta pitanja</h2>
+            <p class="podnaslov" data-i18n="faq.subtitle">Sve što treba da znate pre početka saradnje</p>
+            <div class="faq-lista">
+                <details class="faq-item" open>
+                    <summary data-i18n="faq.q1">Koliko traje izrada sajta?</summary>
+                    <p data-i18n="faq.a1">U zavisnosti od paketa, najčešće između 4 i 10 radnih dana od trenutka kada dobijemo osnovne informacije i slike. Za hitne projekte moguće je ubrzanje.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q2">Da li mogu sam da menjam tekstove i slike kasnije?</summary>
+                    <p data-i18n="faq.a2">Da. Sajtovi se prave čisto i pregledno, a uz PRO paket dobijate i detaljno uputstvo. Za sve izmene u okviru besplatnog održavanja možete samo poslati poruku i mi to rešavamo za vas.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q3">Šta obuhvata 6 meseci besplatnog održavanja?</summary>
+                    <p data-i18n="faq.a3">Obuhvata manje izmene cena, radnog vremena, fotografija, tekstova i tehničku proveru da sajt radi bez zastoja.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q4">Da li su domen i hosting uključeni u cenu?</summary>
+                    <p data-i18n="faq.a4">Da, domen (prva godina registracije) i postavljanje sajta na hosting su uključeni u cenu projekta bez dodatnih troškova.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q5">Kako funkcioniše plaćanje?</summary>
+                    <p data-i18n="faq.a5">Jednostavno: 50% avansa pri pokretanju projekta i 50% po završetku i odobrenju sajta pre objave.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- O NAMA -->
         <section id="o-nama" class="odeljak o-meni">
             <div class="avatar" aria-hidden="true"><img src="favicon.svg" alt="weblo" width="128" height="128" decoding="async"></div>
             <div class="o-meni-tekst">
@@ -279,24 +451,41 @@
                 <p class="podnaslov" data-i18n="about.subtitle">weblo je digitalna agencija posvećena kreiranju izuzetnih web iskustava.</p>
                 <p data-i18n="about.p1">Specijalizovani smo za partnere kojima je potrebna pouzdana digitalna platforma koja ih izdvaja od konkurencije. Naš fokus je na malim i srednjim preduzećima, lokalima i zanatlijama koje žele da unaprede svoje poslovanje.</p>
                 <p data-i18n="about.p2">Naš pristup počiva na jednostavnosti, brzini i preciznosti. Kreiramo sajtove koji su tehnički besprekorni, vizuelno privlačni i laki za upravljanje, uz kontinuiranu podršku kada vam je potrebna.</p>
+                <div class="tech-tags">
+                    <span>Mobile-First</span>
+                    <span>Core Web Vitals</span>
+                    <span>SEO Ready</span>
+                    <span>Custom Code</span>
+                    <span>SR / DE / EN</span>
+                </div>
             </div>
         </section>
 
+        <!-- KONTAKT -->
         <section class="kontakt" id="kontakt">
             <h2 data-i18n="contact.title">Spremni da unapredite svoje digitalno prisustvo?</h2>
             <p data-i18n="contact.subtitle">Opišite nam vaš projekat. Naš tim će vam se javiti u roku od 24h sa predlogom rešenja. Početne konsultacije su besplatne.</p>
+
+            <div class="quick-chips" role="group" aria-label="Brz izbor usluge">
+                <button type="button" class="chip-btn" data-chip="Novi sajt / One-page" data-i18n="contact.chip1">Novi sajt</button>
+                <button type="button" class="chip-btn" data-chip="Redizajn postojećeg sajta" data-i18n="contact.chip2">Redizajn sajta</button>
+                <button type="button" class="chip-btn" data-chip="Održavanje i podrška" data-i18n="contact.chip3">Održavanje</button>
+                <button type="button" class="chip-btn" data-chip="Konsultacija / Ideja" data-i18n="contact.chip4">Besplatna konsultacija</button>
+            </div>
+
             <form class="forma" id="forma">
                 <label for="ime" data-i18n="contact.nameLabel">Ime</label>
-                <input type="text" id="ime" name="ime" autocomplete="name" required>
+                <input type="text" id="ime" name="ime" autocomplete="name" placeholder="npr. Marko Marković" required>
                 <label for="kontakt-podaci" data-i18n="contact.contactLabel">Mejl ili telefon</label>
-                <input type="text" id="kontakt-podaci" name="kontakt" required>
+                <input type="text" id="kontakt-podaci" name="kontakt" placeholder="npr. marko@email.com ili 060 123 4567" required>
                 <label for="poruka" data-i18n="contact.messageLabel">Opišite nam šta vam treba</label>
-                <textarea id="poruka" name="poruka" rows="4" required></textarea>
+                <textarea id="poruka" name="poruka" rows="4" placeholder="Kratko o vašem biznisu, željenom paketu i roku..." required></textarea>
                 <button class="dugme kontakt-dugme" type="submit" data-i18n="contact.submit">Pošaljite upit</button>
             </form>
             <a class="kontakt-mejl" href="mailto:weblo.designstudio@gmail.com">weblo.designstudio@gmail.com</a>
             <div class="kontakt-linkovi">
                 <a href="tel:+381606777274">060 677 7274</a>
+                <a href="https://wa.me/381606777274" target="_blank" rel="noopener">WhatsApp / Viber</a>
                 <a href="https://www.instagram.com/weblo.design.studio" target="_blank" rel="noopener">Instagram</a>
             </div>
         </section>
@@ -306,10 +495,29 @@
         <div class="footer-sadrzaj">
             <div class="footer-levo"><img src="weblo-logo.svg" alt="weblo" width="140" height="32" decoding="async"><p data-i18n="footer.rights">© 2026 weblo. Sva prava zadržana.</p></div>
             <nav class="footer-linkovi" data-i18n-attr="aria-label:footer.aria" aria-label="Footer navigacija">
-                <a href="#radovi" data-i18n="nav.work">Radovi</a><a href="#usluge" data-i18n="nav.services">Usluge</a><a href="#paketi" data-i18n="nav.packages">Paketi</a><a href="#proces" data-i18n="nav.process">Proces</a><a href="#kontakt" data-i18n="footer.contact">Kontakt</a>
+                <a href="#radovi" data-i18n="nav.work">Radovi</a><a href="#usluge" data-i18n="nav.services">Usluge</a><a href="#paketi" data-i18n="nav.packages">Paketi</a><a href="#proces" data-i18n="nav.process">Proces</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="#kontakt" data-i18n="footer.contact">Kontakt</a>
             </nav>
         </div>
     </footer>
+
+    <!-- Floating Back to Top -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Povratak na vrh">↑</button>
+
+    <!-- Modal za brzi pregled projekta -->
+    <div class="modal-backdrop" id="project-modal" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Zatvori pregled">×</button>
+            <div class="modal-img-wrap">
+                <img id="modal-img" src="advkanc.webp" alt="Pregled projekta">
+            </div>
+            <div class="modal-body">
+                <span class="oznaka" id="modal-tag"></span>
+                <h3 id="modal-title"></h3>
+                <p id="modal-desc"></p>
+                <a id="modal-link" href="#" target="_blank" rel="noopener" class="dugme" data-i18n="work.viewProject">Pogledajte sajt →</a>
+            </div>
+        </div>
+    </div>
 
     <script>
         const prevodi = {
@@ -325,28 +533,43 @@
                 nav: {
                     aria: 'Glavna navigacija',
                     logoAria: 'weblo, na vrh',
+                    status: 'Slobodni za projekte',
                     work: 'Radovi',
                     services: 'Usluge',
                     packages: 'Paketi',
                     process: 'Proces',
+                    faq: 'FAQ',
                     about: 'O nama',
                     cta: 'Zakažite konsultacije'
                 },
-                lang: {
-                    aria: 'Izbor jezika'
-                },
+                lang: { aria: 'Izbor jezika' },
                 hero: {
-                    title: 'Digitalna rešenja koja pokreću vaš biznis.',
+                    badge: 'Digitalna agencija · Web dizajn & Razvoj',
+                    titlePrefix: 'Digitalna rešenja koja pokreću',
+                    rotating: ['vaš biznis.', 'više upita.', 'jak brend.', '24/7 vidljivost.'],
                     intro: 'weblo je agencija koja spaja vrhunski dizajn i funkcionalan kod. Kreiramo visokokvalitetne sajtove za ambiciozne kompanije, ugostitelje i zanatlije, sa jasnim ciljem: povećanje konverzija i vidljivosti. Bez šablona – samo krojeno po meri vašeg brenda.',
                     primaryCta: 'Istražite naše radove',
-                    secondaryCta: 'Zakažite konsultacije',
+                    secondaryCta: 'Pregledajte pakete',
                     perk1: 'Responzivan dizajn (Mobile-First)',
-                    perk2: 'Maksimalne performanse',
-                    perk3: 'Odgovor u roku od 24h'
+                    perk2: 'Maksimalne performanse (90+ PageSpeed)',
+                    perk3: 'Odgovor u roku od 24h',
+                    metric1: 'Performance & SEO',
+                    metric2: 'Brzina učitavanja'
+                },
+                stats: {
+                    s1: 'Početna cena sajta (domen uključen)',
+                    s2: 'Maksimalno vreme odgovora',
+                    s3: 'Kod po meri (bez šablona)',
+                    s4: 'Besplatnog održavanja uključeno'
                 },
                 work: {
                     title: 'Radovi',
                     subtitle: 'Svaki projekat je jedinstvena priča.',
+                    filterAll: 'Svi',
+                    filterLaw: 'Pravo',
+                    filterCafe: 'Ugostiteljstvo',
+                    filterSalon: 'Salon & Estetika',
+                    quickView: 'Brzi pregled',
                     viewProject: 'Pogledajte sajt →',
                     p1: {
                         tag: 'Pravo & Konsalting',
@@ -367,93 +590,106 @@
                 services: {
                     title: 'Usluge',
                     subtitle: 'Šta nudimo',
-                    s1: {
-                        title: 'Izrada sajta od nule',
-                        desc: 'Sajt po meri vašeg biznisa: moderan dizajn, jasni tekstovi i brza izrada prilagođena telefonima.'
-                    },
-                    s2: {
-                        title: 'Redizajn postojećeg sajta',
-                        desc: 'Ako vaš sajt izgleda zastarelo, sporo se učitava ili ne donosi upite, dajemo mu moderan izgled i bolju preglednost.'
-                    },
-                    s3: {
-                        title: 'Održavanje i podrška',
-                        desc: 'Redovne izmene cena, ponude i fotografija, uz brzu tehničku podršku kad god vam zatreba.'
-                    }
+                    s1: { title: 'Izrada sajta od nule', desc: 'Sajt po meri vašeg biznisa: moderan dizajn, jasni tekstovi i brza izrada prilagođena telefonima.' },
+                    s2: { title: 'Redizajn postojećeg sajta', desc: 'Ako vaš sajt izgleda zastarelo, sporo se učitava ili ne donosi upite, dajemo mu moderan izgled i bolju preglednost.' },
+                    s3: { title: 'Održavanje i podrška', desc: 'Redovne izmene cena, ponude i fotografija, uz brzu tehničku podršku kad god vam zatreba.' }
                 },
                 packages: {
                     title: 'Paketi i cene',
-                    subtitle: 'Specijalne početničke cene, jasan dogovor i uključena podrška bez skrivenih troškova.',
+                    subtitle: 'Specijalne početničke cene, jasan dogovor i uključeni domen bez skrivenih troškova.',
+                    compareBtn: 'Prikaži tabelu poređenja',
+                    compareBtnHide: 'Sakrij tabelu poređenja',
                     cta: 'Izaberite paket',
                     termsTitle: 'Uslovi saradnje i prednosti za prve klijente',
-                    t1: {
-                        title: 'Početnička ponuda',
-                        desc: 'Prvih nekoliko klijenata dobija nižu promotivnu cenu u zamenu za iskrenu recenziju i dozvolu za prikaz sajta u portfoliju.'
+                    table: {
+                        feature: 'Karakteristika',
+                        r1: 'Broj stranica / sekcija',
+                        r1s: '1 (One-page)',
+                        r1r: 'Postojeća + nova struktura',
+                        r1g: 'Do 3 stranice',
+                        r1p: 'Do 5 stranica',
+                        r2: 'Mobile-First & Brzina',
+                        r3: 'Kontakt forma & Mapa',
+                        r3s: 'Brzi poziv / mreže + mapa',
+                        r4: 'Osnovni SEO za Google',
+                        r4p: '✓ + Social Share Preview',
+                        r5: 'Krugovi revizija',
+                        r5s: 'Osnovno sređivanje',
+                        r5r: '1 krug',
+                        r5g: '1 krug',
+                        r5p: '2 kruga + uputstvo',
+                        r6: 'Domen i hosting',
+                        r6s: '✓ Uključen domen',
+                        r6r: '✓ Uključen domen',
+                        r6g: '✓ Uključen domen',
+                        r6p: '✓ Uključen domen + 1 god. održavanja'
                     },
-                    t2: {
-                        title: 'Hosting i domen',
-                        desc: 'Cena obuhvata kompletnu izradu sajta, dok se domen i hosting dogovaraju posebno ili postavljaju na besplatno rešenje po dogovoru.'
-                    },
-                    t3: {
-                        title: 'Uključene korekcije',
-                        desc: 'U cenu svakog paketa uključene su revizije nakon pregleda prve verzije sajta kako biste bili potpuno zadovoljni.'
-                    },
-                    t4: {
-                        title: 'Živi pregled pre kraja',
-                        desc: 'Pre završetka projekta dobijate link za pregled kako sajt izgleda i radi uživo na telefonu i računaru.'
-                    },
+                    t1: { title: 'Početnička ponuda', desc: 'Prvih nekoliko klijenata dobija nižu promotivnu cenu u zamenu za iskrenu recenziju i dozvolu za prikaz sajta u portfoliju.' },
+                    t2: { title: 'Domen i hosting uključeni', desc: 'Domen (prva godina registracije) i postavljanje sajta na hosting su uključeni u cenu projekta, bez skrivenih troškova.' },
+                    t3: { title: 'Uključene korekcije', desc: 'U cenu svakog paketa uključene su revizije nakon pregleda prve verzije sajta kako biste bili potpuno zadovoljni.' },
+                    t4: { title: 'Živi pregled pre kraja', desc: 'Pre završetka projekta dobijate link za pregled kako sajt izgleda i radi uživo na telefonu i računaru.' },
                     start: {
-                        tag: 'Osnovni',
-                        name: 'START',
+                        tag: 'Osnovni', name: 'START',
                         desc: 'Idealan za pojedince, zanatlije, trenere i male lokale kojima treba brza i uredna online prezentacija.',
                         delivery: 'Rok: do 5 dana',
                         f1: 'Moderna stranica sa svim ključnim informacijama (One-page)',
                         f2: 'Potpuno prilagođavanje mobilnim ekranima (Mobile-First)',
                         f3: 'Dugmad za brz kontakt (poziv, Instagram, WhatsApp/Viber) + mapa',
                         f4: 'Usklađivanje boja, tipografije i osnovna obrada slika',
-                        f5: '✓ Uključeno 6 meseci besplatnog održavanja'
+                        f5: '✓ Uključen domen + 6 meseci besplatnog održavanja'
                     },
                     redesign: {
-                        tag: 'Osveženje sajta',
-                        name: 'REDESIGN',
+                        tag: 'Osveženje sajta', name: 'REDESIGN',
                         desc: 'Za firme i lokale koji već imaju star ili nepregledan sajt i žele moderan izgled, bolji prikaz na telefonu i više upita.',
                         delivery: 'Rok: 4–7 dana',
                         f1: 'Pregled postojećeg sajta i nov, moderan vizuelni identitet',
                         f2: 'Prilagođavanje mobilnim uređajima (Mobile-First) i brže učitavanje',
                         f3: 'Prebacivanje i sređivanje postojećih tekstova, cenovnika i slika',
                         f4: 'Dugmad za brz kontakt / forma, društvene mreže i mapa',
-                        f5: '✓ 1 krug izmena + 6 meseci besplatnog održavanja'
+                        f5: '✓ Uključen domen + 1 krug izmena + 6 meseci besplatnog održavanja'
                     },
                     growth: {
-                        tag: 'Napredniji',
-                        name: 'GROWTH',
+                        tag: 'Napredniji', name: 'GROWTH',
                         desc: 'Za biznise i brendove koji žele odvojene stranice, galeriju radova i više poverenja posetilaca sa mreža.',
                         delivery: 'Rok: 4–7 dana',
                         f1: 'Više sekcija ili do 3 stranice (Početna, Ponuda, Kontakt)',
                         f2: 'Dizajn u bojama vašeg brenda i pregledna galerija radova',
                         f3: 'Kontakt forma za upite + društvene mreže i mapa lokacije',
                         f4: 'Osnovni SEO (podešavanje naslova i opisa stranica za Google)',
-                        f5: '✓ 1 krug izmena + 6 meseci besplatnog održavanja'
+                        f5: '✓ Uključen domen + 1 krug izmena + 6 meseci besplatnog održavanja'
                     },
                     pro: {
-                        badge: 'Najtraženiji',
-                        tag: 'Preporuka',
-                        name: 'PRO',
+                        badge: 'Najtraženiji', tag: 'Preporuka', name: 'PRO',
                         desc: 'Za ozbiljnije biznise i studije koji žele kompletan sajt koji gradi autoritet i aktivno pretvara posetioce u klijente.',
                         delivery: 'Rok: 5–10 dana',
                         f1: 'Do 5 stranica (Početna, O nama, Usluge, Reference, Kontakt)',
                         f2: 'Unikatan dizajn po meri, hover efekti i glatke animacije',
                         f3: 'Detaljan cenovnik/ponuda, FAQ sekcija i recenzije klijenata',
                         f4: 'Osnovni SEO + optimizacija prikaza linka za Instagram i WhatsApp',
-                        f5: '✓ 2 kruga revizija + uputstvo + 1 godina održavanja'
+                        f5: '✓ Uključen domen + 2 kruga revizija + uputstvo + 1 godina održavanja'
                     }
                 },
                 process: {
                     title: 'Kako radimo',
                     subtitle: 'Od ideje do gotovog sajta',
-                    step1: { title: 'Razgovor', desc: 'Dogovaramo šta vam treba, bez obaveze.' },
-                    step2: { title: 'Dizajn', desc: 'Dobijate skicu izgleda i tekstova pre izrade.' },
-                    step3: { title: 'Izrada', desc: 'Pravimo sajt i šaljemo vam ga na pregled i izmene.' },
-                    step4: { title: 'Objava', desc: 'Sajt ide uživo, a mi ostajemo tu za pitanja.' }
+                    step1: { time: 'Dan 1', title: 'Razgovor', desc: 'Dogovaramo šta vam treba, bez obaveze.' },
+                    step2: { time: 'Dan 2–3', title: 'Dizajn', desc: 'Dobijate skicu izgleda i tekstova pre izrade.' },
+                    step3: { time: 'Dan 3–5', title: 'Izrada', desc: 'Pravimo sajt i šaljemo vam ga na pregled i izmene.' },
+                    step4: { time: 'Dan 5–7', title: 'Objava', desc: 'Sajt ide uživo, a mi ostajemo tu za pitanja.' }
+                },
+                faq: {
+                    title: 'Česta pitanja',
+                    subtitle: 'Sve što treba da znate pre početka saradnje',
+                    q1: 'Koliko traje izrada sajta?',
+                    a1: 'U zavisnosti od paketa, najčešće između 4 i 10 radnih dana od trenutka kada dobijemo osnovne informacije i slike. Za hitne projekte moguće je ubrzanje.',
+                    q2: 'Da li mogu sam da menjam tekstove i slike kasnije?',
+                    a2: 'Da. Sajtovi se prave čisto i pregledno, a uz PRO paket dobijate i detaljno uputstvo. Za sve izmene u okviru besplatnog održavanja možete samo poslati poruku i mi to rešavamo za vas.',
+                    q3: 'Šta obuhvata 6 meseci besplatnog održavanja?',
+                    a3: 'Obuhvata manje izmene cena, radnog vremena, fotografija, tekstova i tehničku proveru da sajt radi bez zastoja.',
+                    q4: 'Da li su domen i hosting uključeni u cenu?',
+                    a4: 'Da, domen (prva godina registracije) i postavljanje sajta na hosting su uključeni u cenu projekta bez dodatnih troškova.',
+                    q5: 'Kako funkcioniše plaćanje?',
+                    a5: 'Jednostavno: 50% avansa pri pokretanju projekta i 50% po završetku i odobrenju sajta pre objave.'
                 },
                 about: {
                     title: 'O nama',
@@ -464,6 +700,10 @@
                 contact: {
                     title: 'Spremni da unapredite svoje digitalno prisustvo?',
                     subtitle: 'Opišite nam vaš projekat. Naš tim će vam se javiti u roku od 24h sa predlogom rešenja. Početne konsultacije su besplatne.',
+                    chip1: 'Novi sajt',
+                    chip2: 'Redizajn sajta',
+                    chip3: 'Održavanje',
+                    chip4: 'Besplatna konsultacija',
                     nameLabel: 'Ime',
                     contactLabel: 'Mejl ili telefon',
                     messageLabel: 'Opišite nam šta vam treba',
@@ -487,135 +727,151 @@
                 nav: {
                     aria: 'Hauptnavigation',
                     logoAria: 'weblo, nach oben',
+                    status: 'Verfügbar für Projekte',
                     work: 'Projekte',
                     services: 'Leistungen',
                     packages: 'Pakete',
                     process: 'Ablauf',
+                    faq: 'FAQ',
                     about: 'Über uns',
                     cta: 'Beratung buchen'
                 },
-                lang: {
-                    aria: 'Sprachauswahl'
-                },
+                lang: { aria: 'Sprachauswahl' },
                 hero: {
-                    title: 'Digitale Lösungen, die Ihr Business voranbringen.',
+                    badge: 'Digitalagentur · Webdesign & Entwicklung',
+                    titlePrefix: 'Digitale Lösungen, die voranbringen:',
+                    rotating: ['Ihr Business.', 'mehr Anfragen.', 'starke Marken.', '24/7 Sichtbarkeit.'],
                     intro: 'weblo ist eine Agentur, die erstklassiges Design mit funktionalem Code verbindet. Wir erstellen hochwertige Websites für ambitionierte Unternehmen, Gastronomen und Handwerksbetriebe mit einem klaren Ziel: mehr Anfragen und Sichtbarkeit. Keine Vorlagen – maßgeschneidert für Ihre Marke.',
                     primaryCta: 'Projekte entdecken',
-                    secondaryCta: 'Beratung buchen',
+                    secondaryCta: 'Pakete ansehen',
                     perk1: 'Responsives Design (Mobile-First)',
-                    perk2: 'Maximale Performance',
-                    perk3: 'Antwort innerhalb von 24 Std.'
+                    perk2: 'Maximale Performance (90+ PageSpeed)',
+                    perk3: 'Antwort innerhalb von 24 Std.',
+                    metric1: 'Performance & SEO',
+                    metric2: 'Ladezeit'
+                },
+                stats: {
+                    s1: 'Website-Startpreis (inkl. Domain)',
+                    s2: 'Maximale Antwortzeit',
+                    s3: 'Maßgeschneiderter Code',
+                    s4: 'Monate Gratis-Wartung'
                 },
                 work: {
                     title: 'Projekte',
                     subtitle: 'Jedes Projekt ist eine einzigartige Geschichte.',
+                    filterAll: 'Alle',
+                    filterLaw: 'Recht',
+                    filterCafe: 'Gastronomie',
+                    filterSalon: 'Salon & Ästhetik',
+                    quickView: 'Schnellvorschau',
                     viewProject: 'Website ansehen →',
-                    p1: {
-                        tag: 'Recht & Beratung',
-                        title: 'Anwaltskanzlei Jovanović',
-                        desc: 'Moderne und seriöse Kanzleipräsentation mit Rechtsgebieten, Teamübersicht und direkter Terminbuchung.'
-                    },
-                    p2: {
-                        tag: 'Gastronomie',
-                        title: 'Cafe Zrno',
-                        desc: 'Website eines Specialty-Cafés mit kategorisierter Speisekarte, Markengeschichte, Standort und Mobile-First-Design.'
-                    },
-                    p3: {
-                        tag: 'Salon & Ästhetik',
-                        title: 'Lux',
-                        desc: 'Elegante Webpräsentation mit Leistungsübersicht, Preisliste, Galerie und Schnellkontakt zur Terminvereinbarung.'
-                    }
+                    p1: { tag: 'Recht & Beratung', title: 'Anwaltskanzlei Jovanović', desc: 'Moderne und seriöse Kanzleipräsentation mit Rechtsgebieten, Teamübersicht und direkter Terminbuchung.' },
+                    p2: { tag: 'Gastronomie', title: 'Cafe Zrno', desc: 'Website eines Specialty-Cafés mit kategorisierter Speisekarte, Markengeschichte, Standort und Mobile-First-Design.' },
+                    p3: { tag: 'Salon & Ästhetik', title: 'Lux', desc: 'Elegante Webpräsentation mit Leistungsübersicht, Preisliste, Galerie und Schnellkontakt zur Terminvereinbarung.' }
                 },
                 services: {
                     title: 'Leistungen',
                     subtitle: 'Was wir bieten',
-                    s1: {
-                        title: 'Website-Erstellung von Grund auf',
-                        desc: 'Eine maßgeschneiderte Website für Ihr Unternehmen: modernes Design, klare Texte und schnelle Umsetzung für Smartphones.'
-                    },
-                    s2: {
-                        title: 'Redesign bestehender Websites',
-                        desc: 'Wenn Ihre Website veraltet oder langsam ist oder keine Anfragen bringt, geben wir ihr ein modernes Design und klare Struktur.'
-                    },
-                    s3: {
-                        title: 'Wartung und Support',
-                        desc: 'Regelmäßige Anpassungen von Preisen, Angeboten und Bildern sowie schneller technischer Support, wann immer Sie ihn brauchen.'
-                    }
+                    s1: { title: 'Website-Erstellung von Grund auf', desc: 'Eine maßgeschneiderte Website für Ihr Unternehmen: modernes Design, klare Texte und schnelle Umsetzung für Smartphones.' },
+                    s2: { title: 'Redesign bestehender Websites', desc: 'Wenn Ihre Website veraltet oder langsam ist oder keine Anfragen bringt, geben wir ihr ein modernes Design und klare Struktur.' },
+                    s3: { title: 'Wartung und Support', desc: 'Regelmäßige Anpassungen von Preisen, Angeboten und Bildern sowie schneller technischer Support, wann immer Sie ihn brauchen.' }
                 },
                 packages: {
                     title: 'Pakete & Preise',
-                    subtitle: 'Attraktive Einstiegspreise, klare Absprachen und inkludierter Support ohne versteckte Kosten.',
+                    subtitle: 'Attraktive Einstiegspreise, klare Absprachen und inkludierte Domain ohne versteckte Kosten.',
+                    compareBtn: 'Vergleichstabelle anzeigen',
+                    compareBtnHide: 'Vergleichstabelle ausblenden',
                     cta: 'Paket wählen',
                     termsTitle: 'Zusammenarbeit & Vorteile für erste Kunden',
-                    t1: {
-                        title: 'Einsteiger-Angebot',
-                        desc: 'Die ersten Kunden erhalten vergünstigte Aktionspreise im Austausch für eine ehrliche Bewertung und die Aufnahme ins Portfolio.'
+                    table: {
+                        feature: 'Merkmal',
+                        r1: 'Seiten / Sektionen',
+                        r1s: '1 (One-Page)',
+                        r1r: 'Bestehend + neue Struktur',
+                        r1g: 'Bis zu 3 Seiten',
+                        r1p: 'Bis zu 5 Seiten',
+                        r2: 'Mobile-First & Tempo',
+                        r3: 'Kontaktformular & Karte',
+                        r3s: 'Schnellkontakt / Social + Karte',
+                        r4: 'Basis-SEO für Google',
+                        r4p: '✓ + Social Share Preview',
+                        r5: 'Korrekturrunden',
+                        r5s: 'Basis-Anpassung',
+                        r5r: '1 Runde',
+                        r5g: '1 Runde',
+                        r5p: '2 Runden + Anleitung',
+                        r6: 'Domain & Hosting',
+                        r6s: '✓ Domain inklusive',
+                        r6r: '✓ Domain inklusive',
+                        r6g: '✓ Domain inklusive',
+                        r6p: '✓ Domain inkl. + 1 Jahr Wartung'
                     },
-                    t2: {
-                        title: 'Hosting & Domain',
-                        desc: 'Der Preis deckt die komplette Erstellung der Website ab; Domain und Hosting werden separat oder als kostenlose Lösung vereinbart.'
-                    },
-                    t3: {
-                        title: 'Inkludierte Korrekturen',
-                        desc: 'Jedes Paket beinhaltet Korrekturrunden nach der ersten Vorschau, bis Sie vollkommen zufrieden sind.'
-                    },
-                    t4: {
-                        title: 'Live-Vorschau vor Abschluss',
-                        desc: 'Vor Projektabschluss erhalten Sie einen Live-Link, um die Website auf Smartphone und Computer zu testen.'
-                    },
+                    t1: { title: 'Einsteiger-Angebot', desc: 'Die ersten Kunden erhalten vergünstigte Aktionspreise im Austausch für eine ehrliche Bewertung und die Aufnahme ins Portfolio.' },
+                    t2: { title: 'Domain & Hosting inklusive', desc: 'Die Domain (erstes Registrierungsjahr) sowie die Einrichtung des Hostings sind im Projektpreis enthalten – ohne versteckte Kosten.' },
+                    t3: { title: 'Inkludierte Korrekturen', desc: 'Jedes Paket beinhaltet Korrekturrunden nach der ersten Vorschau, bis Sie vollkommen zufrieden sind.' },
+                    t4: { title: 'Live-Vorschau vor Abschluss', desc: 'Vor Projektabschluss erhalten Sie einen Live-Link, um die Website auf Smartphone und Computer zu testen.' },
                     start: {
-                        tag: 'Basis',
-                        name: 'START',
+                        tag: 'Basis', name: 'START',
                         desc: 'Ideal für Einzelpersonen, Handwerker, Trainer und kleine Geschäfte für eine schnelle, saubere Online-Präsenz.',
                         delivery: 'Dauer: bis zu 5 Tage',
                         f1: 'Moderne One-Page-Website mit allen wichtigen Informationen',
                         f2: 'Vollständig für mobile Bildschirme optimiert (Mobile-First)',
                         f3: 'Schnellkontakt-Buttons (Anruf, Instagram, WhatsApp/Viber) + Karte',
                         f4: 'Abstimmung von Farben, Schriftarten und Basis-Bildbearbeitung',
-                        f5: '✓ Inklusive 6 Monate kostenlose Wartung'
+                        f5: '✓ Domain inklusive + 6 Monate kostenlose Wartung'
                     },
                     redesign: {
-                        tag: 'Relaunch',
-                        name: 'REDESIGN',
+                        tag: 'Relaunch', name: 'REDESIGN',
                         desc: 'Für Betriebe und Unternehmen mit einer alten oder unübersichtlichen Website, die modernes Design, mobile Klarheit und mehr Anfragen wünschen.',
                         delivery: 'Dauer: 4–7 Tage',
                         f1: 'Analyse der bestehenden Website & neuer, moderner Markenauftritt',
                         f2: 'Für Smartphones optimiert (Mobile-First) & schnellere Ladezeiten',
                         f3: 'Übernahme und Aufbereitung vorhandener Texte, Preislisten und Bilder',
                         f4: 'Schnellkontakt-Buttons / Formular, Social Media & Karte',
-                        f5: '✓ 1 Korrekturrunde + 6 Monate kostenlose Wartung'
+                        f5: '✓ Domain inklusive + 1 Korrekturrunde + 6 Monate kostenlose Wartung'
                     },
                     growth: {
-                        tag: 'Erweitert',
-                        name: 'GROWTH',
+                        tag: 'Erweitert', name: 'GROWTH',
                         desc: 'Für Unternehmen und Marken, die getrennte Seiten, eine Arbeitsgalerie und mehr Vertrauen für Social-Media-Besucher wünschen.',
                         delivery: 'Dauer: 4–7 Tage',
                         f1: 'Mehrere Sektionen oder bis zu 3 Seiten (Start, Angebot, Kontakt)',
                         f2: 'Design in Ihren Markenfarben & übersichtliche Arbeitsgalerie',
                         f3: 'Kontaktformular für Anfragen + Social Media & Standortkarte',
                         f4: 'Basis-SEO (Einrichtung von Seitentiteln und Beschreibungen für Google)',
-                        f5: '✓ 1 Korrekturrunde + 6 Monate kostenlose Wartung'
+                        f5: '✓ Domain inklusive + 1 Korrekturrunde + 6 Monate kostenlose Wartung'
                     },
                     pro: {
-                        badge: 'Beliebteste Wahl',
-                        tag: 'Empfehlung',
-                        name: 'PRO',
+                        badge: 'Beliebteste Wahl', tag: 'Empfehlung', name: 'PRO',
                         desc: 'Für ambitionierte Unternehmen und Studios, die eine komplette Website möchten, die Autorität aufbaut und Besucher in Kunden verwandelt.',
                         delivery: 'Dauer: 5–10 Tage',
                         f1: 'Bis zu 5 Seiten (Start, Über uns, Leistungen, Referenzen, Kontakt)',
                         f2: 'Maßgeschneidertes Design, Hover-Effekte & sanfte Animationen',
                         f3: 'Detaillierte Preisliste/Angebot, FAQ-Bereich und Kundenbewertungen',
                         f4: 'Basis-SEO + Link-Vorschau-Optimierung für Instagram und WhatsApp',
-                        f5: '✓ 2 Korrekturrunden + Anleitung + 1 Jahr Wartung'
+                        f5: '✓ Domain inklusive + 2 Korrekturrunden + Anleitung + 1 Jahr Wartung'
                     }
                 },
                 process: {
                     title: 'So arbeiten wir',
                     subtitle: 'Von der Idee bis zur fertigen Website',
-                    step1: { title: 'Gespräch', desc: 'Wir besprechen unverbindlich, was Sie brauchen.' },
-                    step2: { title: 'Design', desc: 'Sie erhalten vor der Umsetzung einen Entwurf von Layout und Texten.' },
-                    step3: { title: 'Entwicklung', desc: 'Wir bauen die Website und senden sie Ihnen zur Prüfung und Anpassung.' },
-                    step4: { title: 'Veröffentlichung', desc: 'Die Website geht live und wir bleiben für Fragen an Ihrer Seite.' }
+                    step1: { time: 'Tag 1', title: 'Gespräch', desc: 'Wir besprechen unverbindlich, was Sie brauchen.' },
+                    step2: { time: 'Tag 2–3', title: 'Design', desc: 'Sie erhalten vor der Umsetzung einen Entwurf von Layout und Texten.' },
+                    step3: { time: 'Tag 3–5', title: 'Entwicklung', desc: 'Wir bauen die Website und senden sie Ihnen zur Prüfung und Anpassung.' },
+                    step4: { time: 'Tag 5–7', title: 'Veröffentlichung', desc: 'Die Website geht live und wir bleiben für Fragen an Ihrer Seite.' }
+                },
+                faq: {
+                    title: 'Häufige Fragen',
+                    subtitle: 'Alles Wichtige vor dem Projektstart',
+                    q1: 'Wie lange dauert die Erstellung einer Website?',
+                    a1: 'Je nach Paket meist zwischen 4 und 10 Werktagen ab Erhalt der Basisinfos und Bilder. Eilprojekte können beschleunigt werden.',
+                    q2: 'Kann ich Texte und Bilder später selbst ändern?',
+                    a2: 'Ja. Die Websites sind sauber aufgebaut, und beim PRO-Paket erhalten Sie eine ausführliche Anleitung. Innerhalb der Gratis-Wartung übernehmen wir Änderungen auf kurze Nachricht.',
+                    q3: 'Was umfasst die 6-monatige kostenlose Wartung?',
+                    a3: 'Kleinere Anpassungen von Preisen, Öffnungszeiten, Fotos, Texten sowie technische Checks für einen stabilen Betrieb.',
+                    q4: 'Sind Domain und Hosting im Preis enthalten?',
+                    a4: 'Ja, die Domain (erstes Registrierungsjahr) und die Einrichtung des Hostings sind im Projektpreis ohne Zusatzkosten enthalten.',
+                    q5: 'Wie läuft die Bezahlung ab?',
+                    a5: 'Unkompliziert: 50 % Anzahlung bei Projektstart und 50 % nach Abnahme vor der Veröffentlichung.'
                 },
                 about: {
                     title: 'Über uns',
@@ -626,6 +882,10 @@
                 contact: {
                     title: 'Bereit, Ihre digitale Präsenz zu verbessern?',
                     subtitle: 'Beschreiben Sie uns Ihr Projekt. Unser Team meldet sich innerhalb von 24 Stunden mit einem Lösungsvorschlag. Das Erstgespräch ist kostenlos.',
+                    chip1: 'Neue Website',
+                    chip2: 'Website-Redesign',
+                    chip3: 'Wartung',
+                    chip4: 'Kostenlose Beratung',
                     nameLabel: 'Name',
                     contactLabel: 'E-Mail oder Telefon',
                     messageLabel: 'Beschreiben Sie, was Sie benötigen',
@@ -649,135 +909,151 @@
                 nav: {
                     aria: 'Main navigation',
                     logoAria: 'weblo, back to top',
+                    status: 'Available for projects',
                     work: 'Work',
                     services: 'Services',
                     packages: 'Packages',
                     process: 'Process',
+                    faq: 'FAQ',
                     about: 'About',
                     cta: 'Book a consultation'
                 },
-                lang: {
-                    aria: 'Language selection'
-                },
+                lang: { aria: 'Language selection' },
                 hero: {
-                    title: 'Digital solutions that drive your business forward.',
+                    badge: 'Digital Agency · Web Design & Development',
+                    titlePrefix: 'Digital solutions that drive',
+                    rotating: ['your business.', 'more leads.', 'stronger brands.', '24/7 visibility.'],
                     intro: 'weblo is an agency that blends top-tier design with clean, functional code. We build high-quality websites for ambitious companies, hospitality venues, and local businesses with one clear goal: boosting conversions and visibility. No templates – tailored strictly to your brand.',
                     primaryCta: 'Explore our work',
-                    secondaryCta: 'Book a consultation',
+                    secondaryCta: 'View packages',
                     perk1: 'Responsive design (Mobile-First)',
-                    perk2: 'Maximum performance',
-                    perk3: 'Reply within 24h'
+                    perk2: 'Maximum performance (90+ PageSpeed)',
+                    perk3: 'Reply within 24h',
+                    metric1: 'Performance & SEO',
+                    metric2: 'Load time'
+                },
+                stats: {
+                    s1: 'Starting website price (domain included)',
+                    s2: 'Max response time',
+                    s3: 'Custom code (no templates)',
+                    s4: 'Months free maintenance included'
                 },
                 work: {
                     title: 'Work',
                     subtitle: 'Every project is a unique story.',
+                    filterAll: 'All',
+                    filterLaw: 'Law',
+                    filterCafe: 'Hospitality',
+                    filterSalon: 'Salon & Aesthetics',
+                    quickView: 'Quick view',
                     viewProject: 'Visit live site →',
-                    p1: {
-                        tag: 'Law & Consulting',
-                        title: 'Jovanović Law Office',
-                        desc: 'Modern, authoritative law firm presentation featuring practice areas, team profile, and direct consultation booking.'
-                    },
-                    p2: {
-                        tag: 'Hospitality',
-                        title: 'Cafe Zrno',
-                        desc: 'Specialty coffee shop website with a categorized menu, brand story, location map, and mobile-first layout.'
-                    },
-                    p3: {
-                        tag: 'Salon & Aesthetics',
-                        title: 'Lux',
-                        desc: 'Sleek web showcase featuring services, pricing, gallery, and quick-contact options for appointment booking.'
-                    }
+                    p1: { tag: 'Law & Consulting', title: 'Jovanović Law Office', desc: 'Modern, authoritative law firm presentation featuring practice areas, team profile, and direct consultation booking.' },
+                    p2: { tag: 'Hospitality', title: 'Cafe Zrno', desc: 'Specialty coffee shop website with a categorized menu, brand story, location map, and mobile-first layout.' },
+                    p3: { tag: 'Salon & Aesthetics', title: 'Lux', desc: 'Sleek web showcase featuring services, pricing, gallery, and quick-contact options for appointment booking.' }
                 },
                 services: {
                     title: 'Services',
                     subtitle: 'What we offer',
-                    s1: {
-                        title: 'Custom Website from Scratch',
-                        desc: 'A website tailored to your business: modern design, clear copy, and fast development built for mobile.'
-                    },
-                    s2: {
-                        title: 'Website Redesign',
-                        desc: 'If your current website looks outdated, loads slowly, or fails to bring inquiries, we give it a fresh look and clear structure.'
-                    },
-                    s3: {
-                        title: 'Maintenance & Support',
-                        desc: 'Regular updates to prices, offers, and photos, plus fast technical support whenever you need a hand.'
-                    }
+                    s1: { title: 'Custom Website from Scratch', desc: 'A website tailored to your business: modern design, clear copy, and fast development built for mobile.' },
+                    s2: { title: 'Website Redesign', desc: 'If your current website looks outdated, loads slowly, or fails to bring inquiries, we give it a fresh look and clear structure.' },
+                    s3: { title: 'Maintenance & Support', desc: 'Regular updates to prices, offers, and photos, plus fast technical support whenever you need a hand.' }
                 },
                 packages: {
                     title: 'Packages & Pricing',
-                    subtitle: 'Special starter pricing, clear terms, and included support with zero hidden fees.',
+                    subtitle: 'Special starter pricing, clear terms, and domain included with zero hidden fees.',
+                    compareBtn: 'Show comparison table',
+                    compareBtnHide: 'Hide comparison table',
                     cta: 'Choose package',
                     termsTitle: 'Terms & Benefits for Early Clients',
-                    t1: {
-                        title: 'Starter Offer',
-                        desc: 'Our first few clients receive reduced introductory rates in exchange for an honest review and permission to feature the site in our portfolio.'
+                    table: {
+                        feature: 'Feature',
+                        r1: 'Pages / Sections',
+                        r1s: '1 (One-page)',
+                        r1r: 'Existing + new structure',
+                        r1g: 'Up to 3 pages',
+                        r1p: 'Up to 5 pages',
+                        r2: 'Mobile-First & Speed',
+                        r3: 'Contact Form & Map',
+                        r3s: 'Quick call / social + map',
+                        r4: 'Basic Google SEO',
+                        r4p: '✓ + Social Share Preview',
+                        r5: 'Revision rounds',
+                        r5s: 'Basic polish',
+                        r5r: '1 round',
+                        r5g: '1 round',
+                        r5p: '2 rounds + guide',
+                        r6: 'Domain & Hosting',
+                        r6s: '✓ Domain included',
+                        r6r: '✓ Domain included',
+                        r6g: '✓ Domain included',
+                        r6p: '✓ Domain included + 1 yr maintenance'
                     },
-                    t2: {
-                        title: 'Hosting & Domain',
-                        desc: 'Pricing covers complete website creation, while domain and hosting are arranged separately or set up on a free tier by agreement.'
-                    },
-                    t3: {
-                        title: 'Included Revisions',
-                        desc: 'Every package includes revision rounds after reviewing the initial draft so you are completely satisfied.'
-                    },
-                    t4: {
-                        title: 'Live Preview Before Launch',
-                        desc: 'Before wrapping up the project, you receive a live preview link to test how the site looks and works on mobile and desktop.'
-                    },
+                    t1: { title: 'Starter Offer', desc: 'Our first few clients receive reduced introductory rates in exchange for an honest review and permission to feature the site in our portfolio.' },
+                    t2: { title: 'Domain & Hosting Included', desc: 'The domain (first year registration) and hosting deployment are included in the project price with no hidden costs.' },
+                    t3: { title: 'Included Revisions', desc: 'Every package includes revision rounds after reviewing the initial draft so you are completely satisfied.' },
+                    t4: { title: 'Live Preview Before Launch', desc: 'Before wrapping up the project, you receive a live preview link to test how the site looks and works on mobile and desktop.' },
                     start: {
-                        tag: 'Basic',
-                        name: 'START',
+                        tag: 'Basic', name: 'START',
                         desc: 'Ideal for individuals, tradespeople, coaches, and small shops needing a fast, clean online presence.',
                         delivery: 'Delivery: up to 5 days',
                         f1: 'Modern single-page website with all key information (One-page)',
                         f2: 'Mobile-first responsive layout across all screens',
                         f3: 'Quick-contact buttons (call, Instagram, WhatsApp/Viber) + map',
                         f4: 'Color and typography matching plus basic image polish',
-                        f5: '✓ Includes 6 months of free maintenance'
+                        f5: '✓ Domain included + 6 months of free maintenance'
                     },
                     redesign: {
-                        tag: 'Site Refresh',
-                        name: 'REDESIGN',
+                        tag: 'Site Refresh', name: 'REDESIGN',
                         desc: 'For businesses with an old or cluttered website that want a modern look, mobile clarity, and more inquiries.',
                         delivery: 'Delivery: 4–7 days',
                         f1: 'Review of your current site & a fresh, modern visual identity',
                         f2: 'Mobile-first responsiveness & faster loading performance',
                         f3: 'Migrating and polishing existing copy, pricing, and visuals',
                         f4: 'Quick-contact buttons / form, social links & location map',
-                        f5: '✓ 1 revision round + 6 months of free maintenance'
+                        f5: '✓ Domain included + 1 revision round + 6 months of free maintenance'
                     },
                     growth: {
-                        tag: 'Step Up',
-                        name: 'GROWTH',
+                        tag: 'Step Up', name: 'GROWTH',
                         desc: 'For businesses and brands wanting separate pages, a work gallery, and stronger trust for social media visitors.',
                         delivery: 'Delivery: 4–7 days',
                         f1: 'Multiple sections or up to 3 pages (Home, Services, Contact)',
                         f2: 'Brand-colored design & clean portfolio/product gallery',
                         f3: 'Inquiry contact form + social links & location map',
                         f4: 'Basic SEO (page title and meta description setup for Google)',
-                        f5: '✓ 1 revision round + 6 months of free maintenance'
+                        f5: '✓ Domain included + 1 revision round + 6 months of free maintenance'
                     },
                     pro: {
-                        badge: 'Most Popular',
-                        tag: 'Recommended',
-                        name: 'PRO',
+                        badge: 'Most Popular', tag: 'Recommended', name: 'PRO',
                         desc: 'For established businesses and studios wanting a complete site that builds authority and turns visitors into clients.',
                         delivery: 'Delivery: 5–10 days',
                         f1: 'Up to 5 pages (Home, About, Services, Portfolio, Contact)',
                         f2: 'Custom tailored design, hover effects, and smooth animations',
                         f3: 'Detailed pricing/offer table, FAQ section, and client reviews',
                         f4: 'Basic SEO + social share preview setup for Instagram & WhatsApp',
-                        f5: '✓ 2 revision rounds + guide + 1 year of maintenance'
+                        f5: '✓ Domain included + 2 revision rounds + guide + 1 year of maintenance'
                     }
                 },
                 process: {
                     title: 'How We Work',
                     subtitle: 'From idea to launch',
-                    step1: { title: 'Discovery Call', desc: 'We discuss what you need, with zero obligation.' },
-                    step2: { title: 'Design', desc: 'You receive a visual layout and copy draft before development.' },
-                    step3: { title: 'Development', desc: 'We build the website and send it over for your review and edits.' },
-                    step4: { title: 'Launch', desc: 'Your site goes live, and we stay on hand for any questions.' }
+                    step1: { time: 'Day 1', title: 'Discovery Call', desc: 'We discuss what you need, with zero obligation.' },
+                    step2: { time: 'Day 2–3', title: 'Design', desc: 'You receive a visual layout and copy draft before development.' },
+                    step3: { time: 'Day 3–5', title: 'Development', desc: 'We build the website and send it over for your review and edits.' },
+                    step4: { time: 'Day 5–7', title: 'Launch', desc: 'Your site goes live, and we stay on hand for any questions.' }
+                },
+                faq: {
+                    title: 'Frequently Asked Questions',
+                    subtitle: 'Everything you need to know before we start',
+                    q1: 'How long does it take to build a website?',
+                    a1: 'Depending on the package, usually 4 to 10 business days once we receive basic info and images. Rush delivery is available on request.',
+                    q2: 'Can I edit texts and images myself later?',
+                    a2: 'Yes. Sites are built cleanly, and PRO includes a clear guide. During free maintenance, just message us and we handle updates for you.',
+                    q3: 'What does 6 months of free maintenance cover?',
+                    a3: 'Minor updates to prices, hours, photos, text, plus technical checks to ensure everything runs smoothly.',
+                    q4: 'Are domain and hosting included in the price?',
+                    a4: 'Yes, the domain (first year registration) and hosting deployment are included in the project price at no extra cost.',
+                    q5: 'How does payment work?',
+                    a5: 'Simple: 50% upfront to start the project and 50% upon approval before launch.'
                 },
                 about: {
                     title: 'About Us',
@@ -788,6 +1064,10 @@
                 contact: {
                     title: 'Ready to elevate your digital presence?',
                     subtitle: 'Tell us about your project. Our team will get back to you within 24 hours with a tailored proposal. Initial consultations are free.',
+                    chip1: 'New website',
+                    chip2: 'Website redesign',
+                    chip3: 'Maintenance',
+                    chip4: 'Free consultation',
                     nameLabel: 'Name',
                     contactLabel: 'Email or phone',
                     messageLabel: 'Tell us what you need',
@@ -832,9 +1112,13 @@
                 btn.setAttribute('aria-pressed', String(btn.dataset.lang === trenutniJezik));
             });
 
-            try {
-                localStorage.setItem('weblo_lang', trenutniJezik);
-            } catch (_) {}
+            const compareBtn = document.getElementById('toggle-compare-btn');
+            if (compareBtn) {
+                const isOpen = compareBtn.getAttribute('aria-expanded') === 'true';
+                compareBtn.textContent = dohvatiPrevod(podaci, isOpen ? 'packages.compareBtnHide' : 'packages.compareBtn');
+            }
+
+            try { localStorage.setItem('weblo_lang', trenutniJezik); } catch (_) {}
         }
 
         langButtons.forEach(btn => {
@@ -846,6 +1130,177 @@
             if (sacuvan && prevodi[sacuvan]) postaviJezik(sacuvan);
         } catch (_) {}
 
+        /* --- Rotirajuće reči u Hero naslovu --- */
+        (() => {
+            const el = document.getElementById('rotirajuca-rec');
+            if (!el) return;
+            let idx = 0;
+            setInterval(() => {
+                const reci = (prevodi[trenutniJezik] && prevodi[trenutniJezik].hero.rotating) || prevodi.sr.hero.rotating;
+                idx = (idx + 1) % reci.length;
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                setTimeout(() => {
+                    el.textContent = reci[idx];
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 220);
+            }, 2800);
+        })();
+
+        /* --- Scroll Progress + Back to top --- */
+        (() => {
+            const bar = document.getElementById('scroll-progress');
+            const topBtn = document.getElementById('back-to-top');
+
+            const onScroll = () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                if (bar) bar.style.width = pct + '%';
+                if (topBtn) topBtn.classList.toggle('is-visible', scrollTop > 450);
+            };
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            if (topBtn) {
+                topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            }
+        })();
+
+        /* --- Hero Browser Tabs --- */
+        (() => {
+            const tabs = document.querySelectorAll('.hero-tab');
+            const img = document.getElementById('hero-preview-img');
+            const urlBox = document.getElementById('browser-url');
+            if (!tabs.length || !img) return;
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('is-active'));
+                    tab.classList.add('is-active');
+                    img.style.opacity = '0';
+                    setTimeout(() => {
+                        img.src = tab.dataset.target;
+                        img.alt = tab.dataset.label;
+                        if (urlBox) urlBox.textContent = tab.dataset.url;
+                        img.style.opacity = '1';
+                    }, 150);
+                });
+            });
+        })();
+
+        /* --- Portfolio Filter + Modal Quick View --- */
+        (() => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.sajt1');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    const f = btn.dataset.filter;
+                    cards.forEach(card => {
+                        const match = f === 'all' || card.dataset.category === f;
+                        card.style.display = match ? 'flex' : 'none';
+                    });
+                });
+            });
+
+            const modal = document.getElementById('project-modal');
+            const modalClose = document.getElementById('modal-close');
+            const mImg = document.getElementById('modal-img');
+            const mTag = document.getElementById('modal-tag');
+            const mTitle = document.getElementById('modal-title');
+            const mDesc = document.getElementById('modal-desc');
+            const mLink = document.getElementById('modal-link');
+
+            document.querySelectorAll('.quick-view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.project;
+                    const data = prevodi[trenutniJezik].work[key] || prevodi.sr.work[key];
+                    mImg.src = btn.dataset.img;
+                    mTag.textContent = data.tag;
+                    mTitle.textContent = data.title;
+                    mDesc.textContent = data.desc;
+                    mLink.href = btn.dataset.link;
+                    modal.hidden = false;
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeModal = () => {
+                modal.hidden = true;
+                document.body.style.overflow = '';
+            };
+
+            if (modalClose) modalClose.addEventListener('click', closeModal);
+            if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
+        })();
+
+        /* --- Compare Table Toggle --- */
+        (() => {
+            const btn = document.getElementById('toggle-compare-btn');
+            const table = document.getElementById('compare-table');
+            if (!btn || !table) return;
+
+            btn.addEventListener('click', () => {
+                const open = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', String(!open));
+                table.hidden = open;
+                const podaci = prevodi[trenutniJezik] || prevodi.sr;
+                btn.textContent = dohvatiPrevod(podaci, !open ? 'packages.compareBtnHide' : 'packages.compareBtn');
+            });
+        })();
+
+        /* --- Package Selection --- */
+        (() => {
+            const cards = document.querySelectorAll('.paket');
+            const selectBtns = document.querySelectorAll('[data-select-package]');
+
+            selectBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.paket');
+                    cards.forEach(c => c.classList.remove('is-selected'));
+                    if (card) {
+                        card.classList.add('is-selected');
+                        const name = card.querySelector('h3').textContent.trim();
+                        const price = card.dataset.price;
+                        const porukaEl = document.getElementById('poruka');
+                        if (porukaEl && !porukaEl.value.trim()) {
+                            porukaEl.value = `Paket: ${name} (${price} €). `;
+                        }
+                    }
+                    document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => document.getElementById('ime').focus(), 500);
+                });
+            });
+        })();
+
+        /* --- Quick Chips in Contact --- */
+        (() => {
+            const chips = document.querySelectorAll('.chip-btn');
+            const poruka = document.getElementById('poruka');
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    chip.classList.add('is-active');
+                    if (poruka) {
+                        const prefix = `Zanima me: ${chip.dataset.chip}. `;
+                        if (!poruka.value.startsWith('Zanima me:')) {
+                            poruka.value = prefix + poruka.value;
+                        } else {
+                            poruka.value = prefix + poruka.value.replace(/^Zanima me:[^.]+\.\s*/, '');
+                        }
+                        poruka.focus();
+                    }
+                });
+            });
+        })();
+
+        /* --- Active Nav IntersectionObserver --- */
         const linkovi = [...document.querySelectorAll('.nav-linkovi a[href^="#"]')];
         const linkPoIdi = new Map(linkovi.map(a => [a.getAttribute('href').slice(1), a]));
         let aktivniLink = null;
@@ -862,6 +1317,7 @@
 
         document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 
+        /* --- Mobile Menu --- */
         (() => {
             const hamburgerBtn = document.querySelector('.hamburger-btn');
             const navPanel = document.getElementById('mobilni-meni');
@@ -874,7 +1330,6 @@
                 navPanel.classList.add('is-open');
                 hamburgerBtn.setAttribute('aria-expanded', 'true');
                 hamburgerBtn.setAttribute('aria-label', 'Zatvori navigacioni meni');
-
                 const prviLink = navPanel.querySelector('a, button');
                 if (prviLink) prviLink.focus();
             }
@@ -884,48 +1339,33 @@
                 navPanel.classList.remove('is-open');
                 hamburgerBtn.setAttribute('aria-expanded', 'false');
                 hamburgerBtn.setAttribute('aria-label', 'Otvori navigacioni meni');
-
-                if (daLiJeOtvoren && vratiFokus) {
-                    hamburgerBtn.focus();
-                }
+                if (daLiJeOtvoren && vratiFokus) hamburgerBtn.focus();
             }
 
             hamburgerBtn.addEventListener('click', () => {
                 const jeOtvoren = hamburgerBtn.getAttribute('aria-expanded') === 'true';
-                if (jeOtvoren) {
-                    zatvoriMeni(false);
-                } else {
-                    otvoriMeni();
-                }
+                jeOtvoren ? zatvoriMeni(false) : otvoriMeni();
             });
 
             navPanel.addEventListener('click', (e) => {
-                const link = e.target.closest('a[href]');
-                if (link) {
-                    zatvoriMeni(false);
-                }
+                if (e.target.closest('a[href]')) zatvoriMeni(false);
             });
 
             document.addEventListener('click', (e) => {
                 if (!navPanel.classList.contains('is-open')) return;
-                if (navBar && !navBar.contains(e.target)) {
-                    zatvoriMeni(false);
-                }
+                if (navBar && !navBar.contains(e.target)) zatvoriMeni(false);
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && navPanel.classList.contains('is-open')) {
-                    zatvoriMeni(true);
-                }
+                if (e.key === 'Escape' && navPanel.classList.contains('is-open')) zatvoriMeni(true);
             });
 
             mobileMq.addEventListener('change', (e) => {
-                if (!e.matches) {
-                    zatvoriMeni(false);
-                }
+                if (!e.matches) zatvoriMeni(false);
             });
         })();
 
+        /* --- Contact Form Submit --- */
         const forma = document.getElementById('forma');
         forma.addEventListener('submit', e => {
             e.preventDefault();
@@ -933,13 +1373,52 @@
             const ime = forma.ime.value.trim();
             const kontakt = forma.kontakt.value.trim();
             const poruka = forma.poruka.value.trim();
-            const telo = `${poruka}
-
-${ime}
-${kontakt}`;
+            const telo = `${poruka}\n\n${ime}\n${kontakt}`;
             const url = `mailto:weblo.designstudio@gmail.com?subject=${encodeURIComponent(podaci.mailSubject + ime)}&body=${encodeURIComponent(telo)}`;
             window.location.assign(url);
         });
+
+        /* --- Reveal-on-scroll animacije --- */
+        (() => {
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+                return;
+            }
+
+            const revealObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+            const addReveal = (el, delay = 0) => {
+                el.classList.add('reveal');
+                if (delay > 0) el.style.setProperty('--reveal-delay', `${delay}s`);
+                revealObs.observe(el);
+            };
+
+            const staggerGroups = [
+                ['.kontejner-radovi', '.sajt1', 0.08],
+                ['.usluge', '.usluga', 0.08],
+                ['.paketi-kontejner', '.paket', 0.08],
+                ['.koraci', '.korak', 0.08],
+                ['.uslovi-grid', '.uslov-kartica', 0.06],
+                ['.faq-lista', '.faq-item', 0.05]
+            ];
+
+            staggerGroups.forEach(([containerSel, childSel, step]) => {
+                document.querySelectorAll(containerSel).forEach(container => {
+                    [...container.querySelectorAll(childSel)].forEach((child, i) => {
+                        addReveal(child, i * step);
+                    });
+                });
+            });
+
+            document.querySelectorAll('.o-meni, .kontakt, .stats-strip').forEach(el => addReveal(el));
+        })();
     </script>
 </body>
 </html>
