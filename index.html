@@ -1326,8 +1326,9 @@
 
             if (!hamburgerBtn || !navPanel) return;
 
-            function otvoriMeni() {
+           function otvoriMeni() {
                 navPanel.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
                 hamburgerBtn.setAttribute('aria-expanded', 'true');
                 hamburgerBtn.setAttribute('aria-label', 'Zatvori navigacioni meni');
                 const prviLink = navPanel.querySelector('a, button');
@@ -1337,6 +1338,7 @@
             function zatvoriMeni(vratiFokus = false) {
                 const daLiJeOtvoren = navPanel.classList.contains('is-open');
                 navPanel.classList.remove('is-open');
+                document.body.style.overflow = '';
                 hamburgerBtn.setAttribute('aria-expanded', 'false');
                 hamburgerBtn.setAttribute('aria-label', 'Otvori navigacioni meni');
                 if (daLiJeOtvoren && vratiFokus) hamburgerBtn.focus();
