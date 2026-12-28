@@ -1167,63 +1167,6 @@ main > .prvo {
     width: 100%;
 }
 
-/* Godišnje održavanje banner kartica */
-.paket-odrzavanje {
-    margin-top: 2rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: center;
-    background: linear-gradient(135deg, rgba(46, 213, 115, 0.08) 0%, #0F0F2A 65%);
-    border: 1px solid rgba(46, 213, 115, 0.35);
-}
-
-.paket-odrzavanje:hover {
-    border-color: rgba(46, 213, 115, 0.7);
-}
-
-.paket-odrzavanje .paket-oznaka {
-    color: #2ED573;
-}
-
-.paket-odrzavanje h3 {
-    font-size: 1.55rem;
-    margin-bottom: 0.5rem;
-}
-
-.paket-odrzavanje .paket-opis {
-    margin-bottom: 1rem;
-    max-width: 44rem;
-}
-
-.odrzavanje-lista {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.4rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #2ED573;
-}
-
-.odrzavanje-akcija {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    min-width: 12rem;
-}
-
-.odrzavanje-akcija .paket-cena {
-    margin-bottom: 1rem;
-    justify-content: flex-end;
-}
-
-.odrzavanje-akcija .iznos {
-    color: #2ED573;
-}
-
 /* Uslovi saradnje */
 .uslovi-saradnje {
     margin-top: 2.5rem;
@@ -1672,17 +1615,6 @@ footer {
         border-bottom: 1px solid rgba(140, 140, 240, 0.22);
     }
     .paketi-kontejner { grid-template-columns: 1fr; }
-    .paket-odrzavanje {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-    .odrzavanje-akcija {
-        align-items: stretch;
-        min-width: 0;
-    }
-    .odrzavanje-akcija .paket-cena {
-        justify-content: flex-start;
-    }
     .uslovi-grid { grid-template-columns: repeat(2, 1fr); }
     .koraci { flex-direction: column; gap: 1.75rem; }
     .korak:not(:last-child)::after { display: none; }
@@ -1694,7 +1626,13 @@ footer {
     header {
         top: calc(0.5rem + env(safe-area-inset-top, 0px));
         z-index: 100;
-        animation: none;
+        animation-fill-mode: backwards;
+    }
+
+    .nav-bar {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(15, 15, 42, 0.98);
     }
 
     .nav-bar {
@@ -1704,9 +1642,6 @@ footer {
         gap: 0.4rem;
         padding: 0 0.7rem;
         overflow: visible;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(15, 15, 42, 0.97);
     }
 
     .nav-bar img {
@@ -1776,7 +1711,7 @@ footer {
     .nav-panel {
         display: none;
         position: fixed;
-        top: calc(4.5rem + env(safe-area-inset-top, 0px));
+        top: calc(4.25rem + env(safe-area-inset-top, 0px));
         left: calc(0.5rem + env(safe-area-inset-left, 0px));
         right: calc(0.5rem + env(safe-area-inset-right, 0px));
         bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
@@ -1786,7 +1721,7 @@ footer {
         justify-content: space-between;
         gap: 1.5rem;
         padding: 1.25rem;
-        background: rgba(15, 15, 42, 0.99);
+        background: rgba(15, 15, 42, 0.98);
         border: 1px solid rgba(140, 140, 240, 0.28);
         border-radius: 16px;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
@@ -1875,4 +1810,46 @@ footer {
         animation: none !important;
     }
     .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+.paket-odrzavanje {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.75rem;
+    padding: 2rem;
+    border-style: dashed;
+    border-color: rgba(140, 140, 240, 0.4);
+}
+
+.paket-odrzavanje:hover { translate: 0 -2px; }
+.paket-odrzavanje .paket-opis { margin-bottom: 1rem; }
+.paket-odrzavanje .paket-cena { margin-bottom: 0; }
+
+.odrzavanje-lista {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+    color: #B4B6DD;
+}
+
+.odrzavanje-akcija {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.odrzavanje-akcija .paket-dugme { width: 100%; }
+
+@media (max-width: 940px) {
+    .paket-odrzavanje {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.5rem;
+    }
 }
