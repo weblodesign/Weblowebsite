@@ -1853,3 +1853,15 @@ footer {
         padding: 1.5rem;
     }
 }
+
+/* Blago "zoom out" slike kad kartica uđe u vidno polje (jedna suptilna animacija) */
+.sajt1 .preview-wrap img {
+    scale: 1.1;
+    transition:
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+}
+.sajt1.revealed .preview-wrap img { scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .sajt1 .preview-wrap img { scale: 1; }
+}
